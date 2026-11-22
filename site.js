@@ -348,9 +348,20 @@ if (lead.dataset.send === 'brevo') {
   // Уведомление в Telegram через сервис броней ([form] send_to): какой кнопкой и когда удобно, без телефона клиента.
   // keepalive и text/plain (без предварительного запроса CORS): на телефоне страница уходит в фон, пока открывается WhatsApp
   // Локальная копия (http) ничего не шлёт: проба черновика не попадает в группу
+  // Откуда пришёл человек (V, 22.11): метки ссылки (gclid — реклама Google, fbclid — Facebook/Instagram, utm) и сайт,
+  // с которого перешли. Берём при первом заходе во вкладке: дальше адрес может смениться. Разбирает сервис броней
+  const from = (() => {
+    try { const k = sessionStorage.getItem('from'); if (k) return JSON.parse(k); } catch (e) {}
+    const q = new URLSearchParams(location.search);
+    let ref = ''; try { ref = new URL(document.referrer).hostname; } catch (e) {}
+    const f = { source: q.get('utm_source') || '', medium: q.get('utm_medium') || '', gclid: q.has('gclid') || q.has('gbraid') || q.has('wbraid'),
+      fbclid: q.has('fbclid'), ref: ref === location.hostname ? '' : ref };
+    try { sessionStorage.setItem('from', JSON.stringify(f)); } catch (e) {}
+    return f;
+  })();
   const notify = (via) => location.protocol === 'https:' && fetch('https://exit168-booking.exit168.workers.dev/madison-lead', {
     method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain' },
-    body: JSON.stringify({ via, when: lead.when.value.trim(), website: lead.website.value, hero, lang: root.lang }),
+    body: JSON.stringify({ via, when: lead.when.value.trim(), website: lead.website.value, hero, lang: root.lang, from }),
   }).catch(() => {});
   // Адрес ссылки ставится прямо в нажатии: браузер переходит по нему после обработчика, так WhatsApp открывается
   // синхронно, без блокировки всплывающих окон (грабли Exit 168, 09.11)
