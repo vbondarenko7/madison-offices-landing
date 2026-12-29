@@ -19,12 +19,9 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/montserrat-alternates-cyrillic-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/montserrat-alternates-latin-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="site.js?v=e85529d6" as="script">
-<link rel="stylesheet" href="styles.css?v=46aa9b16">
+<link rel="preload" href="site.js?v=32c37190" as="script">
+<link rel="stylesheet" href="styles.css?v=1bec6e70">
 <script>
-// A/B-тест первого экрана: при первом заходе случайный вариант из site/screens/, дальше тот же (память браузера).
-// ?hero=имя показывает нужный вариант и не запоминается. Название уходит в счётчики: site/counters.html, site/code/track.js
-// Варианты из LINK_ONLY (tools/build.py) в случайную раздачу не входят, только по ?hero=имя
 var hero = (function (all, linkOnly) {
   var asked = new URLSearchParams(location.search).get('hero'), kept = null;
   if (all.includes(asked) || linkOnly.includes(asked)) return asked;
@@ -35,9 +32,7 @@ var hero = (function (all, linkOnly) {
   }
   return kept;
 })(["now"], ["checklist", "church", "lawyer", "realtor", "salon", "studio", "therapy", "trucking"]);
-var heroByLink = ["checklist", "church", "lawyer", "realtor", "salon", "studio", "therapy", "trucking"].includes(hero);   // экран под вид дела: вкладка называется его заголовком (site/code/lang.js)
-// Язык решается до первого экрана: ?lang=, прошлый выбор, иначе первый язык браузера (русский, украинский, белорусский → ru; испанский → es; остальное → en).
-// Первый экран переводится сразу при вставке (скрипт ниже), остальное — site/code/lang.js
+var heroByLink = ["checklist", "church", "lawyer", "realtor", "salon", "studio", "therapy", "trucking"].includes(hero);
 var startLang = (function () {
   var asked = new URLSearchParams(location.search).get('lang'), saved = null, first = String((navigator.languages || [navigator.language])[0]).toLowerCase();
   try { saved = localStorage.getItem('lang'); } catch (e) {}
@@ -45,9 +40,6 @@ var startLang = (function () {
 })();
 </script>
 <script>
-// С часовым поясом ЕС, Великобритании, Швейцарии, Норвегии и Исландии счётчики не включаются: там по правилам Google нужен баннер согласия (V 04.11).
-// Европейские пояса России, Беларуси, Украины, Турции и Молдовы под это правило не попадают
-// Свои (V, агенты) открывают сайт один раз с ?notrack — браузер запоминает и больше не считается; ?track снимает (V 11.11)
 var notrack; try { if (/[?&]notrack\b/.test(location.search)) localStorage.notrack = 1; if (/[?&]track\b/.test(location.search)) localStorage.removeItem('notrack'); notrack = localStorage.notrack } catch (e) {}
 if (!notrack && !/^(Europe\/(?!(Moscow|Istanbul|Kiev|Kyiv|Minsk|Kaliningrad|Samara|Volgograd|Saratov|Ulyanovsk|Astrakhan|Kirov|Simferopol|Chisinau|Tiraspol|Uzhgorod|Zaporozhye)$)|Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe)|Asia\/(Nicosia|Famagusta)|Arctic\/)/.test(Intl.DateTimeFormat().resolvedOptions().timeZone)) {
 (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=114074741','ym');
@@ -91,8 +83,6 @@ window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(argu
   </details>
 </div>
 
-<!-- Значки первого экрана, общие для всех вариантов (site/screens/, site/dealer.html): <svg class="ico"><use href="#i-quiet"/></svg>.
-     Вид значка — .ico в site/design/styles.css -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-safe" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></symbol>
   <symbol id="i-quiet" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6m0-6-5 6"/></symbol>
@@ -104,18 +94,11 @@ window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(argu
   <symbol id="i-loud" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 9a4 4 0 0 1 0 6m3-8.5a8 8 0 0 1 0 11"/></symbol>
   <symbol id="i-shop" viewBox="0 0 24 24"><path d="M3 20.5V9l9-5.5L21 9v11.5"/><path d="M6.5 20.5v-8h11v8M6.5 15.5h11M6.5 18h11"/></symbol>
   <symbol id="i-hours" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
-  <!-- Кнопки заявки: WhatsApp — залитый знак (Simple Icons, CC0), SMS и звонок — линией, как значки выгод -->
   <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></symbol>
   <symbol id="i-sms" viewBox="0 0 24 24"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="M8 10.5h.01M12 10.5h.01M16 10.5h.01"/></symbol>
   <symbol id="i-call" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2Z"/></symbol>
 </svg>
-<template id="hero-checklist"><style>/* Вариант первого экрана с лид-магнитом (V 08.11): тот же экран про аренду, что у now (шапка, заголовок с ценой, «кому», выгоды),
-   меняется только форма — чек-лист «Открыть бизнес в Сакраменто» за почту. Оффер формы не меняет смысл экрана (V 08.11).
-   На компьютере (V 08.11): заголовок с ценой на всю ширину, под ним крупнее «для кого», по центру форма, внизу три выгоды в ряд.
-   Форма: почта и кнопка строкой, под ними галочка согласия на письма со ссылкой на страницу о данных и тихая строка про просмотр.
-   После кнопки форма прячется, на её месте «спасибо» со ссылкой на PDF, звонком и WhatsApp (site/code/lead.js, класс done, #lead-sent).
-   Пока не подключён Brevo, вариант открывается только по ?hero=checklist (LINK_ONLY в tools/build.py) */
-.hero{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;min-height:100vh;min-height:100svh;padding:0 var(--m) clamp(28px,5vh,48px);color:#fff;text-shadow:0 1px 2px rgba(20,8,11,.35),0 2px 20px rgba(20,8,11,.4);overflow:hidden;overflow:clip;--step:clamp(28px,4.4vh,40px)}
+<template id="hero-checklist"><style>.hero{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;min-height:100vh;min-height:100svh;padding:0 var(--m) clamp(28px,5vh,48px);color:#fff;text-shadow:0 1px 2px rgba(20,8,11,.35),0 2px 20px rgba(20,8,11,.4);overflow:hidden;overflow:clip;--step:clamp(28px,4.4vh,40px)}
 .hero .photo{position:absolute;z-index:-2;inset:0;animation:settle 2.4s cubic-bezier(.16,1,.3,1) both}
 .hero .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 15%}
 .hero::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(100deg,rgba(20,8,11,.86) 0%,rgba(20,8,11,.66) 36%,rgba(20,8,11,.3) 58%,rgba(20,8,11,0) 76%)}
@@ -129,13 +112,11 @@ h1{margin-top:clamp(32px,14vh,140px);width:max-content;max-width:100%;font-size:
 h1 em{display:block;font-style:normal;color:var(--coral)}
 .sub{margin-top:12px;font-size:21px;line-height:30px;font-weight:600;text-wrap:pretty;animation:rise 1s .25s cubic-bezier(.16,1,.3,1) both}
 
-/* Три выгоды плотным блоком, как у now, но вместо коралловой черты линейный значок слева от заголовка (V 08.11). Без <b>: в .cut его забирают полосы ворот (styles.css) */
 .perks{display:grid;grid-template-columns:repeat(3,max-content);gap:20px 56px;margin-top:var(--step);padding:0;list-style:none;animation:rise 1s .35s cubic-bezier(.16,1,.3,1) both}
 .perks li{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center;align-content:start}
 .perks strong{display:block;font:600 clamp(22px,1.8vw,26px)/1.15 var(--head);letter-spacing:-.01em}
 .perks span{grid-column:2;display:block;max-width:15.5em;margin-top:6px;font-size:14px;line-height:20px;font-weight:500;opacity:.78}
 
-/* Повод над формой одной строкой: что человек получит за почту */
 .ask{margin-bottom:4px;font:600 clamp(20px,1.6vw,24px)/1.2 var(--head);letter-spacing:-.01em;text-wrap:balance}
 .lead{width:min(100%,720px);margin-top:var(--step);animation:rise 1s .45s cubic-bezier(.16,1,.3,1) both}
 .fields{display:flex;align-items:flex-end;gap:28px}
@@ -159,7 +140,6 @@ h1 em{display:block;font-style:normal;color:var(--coral)}
 .bad{box-shadow:inset 0 -2px var(--coral)}
 .form-bad{margin-top:12px;font-size:15px;line-height:22px;font-weight:700}
 
-/* Галочка согласия: по умолчанию не отмечена, квадрат в цвет текста, отмеченная — коралловая с винной чертой */
 .agree{display:flex;gap:10px;align-items:center;margin-top:18px;font-size:14px;line-height:20px;font-weight:500;cursor:pointer}
 .agree input{flex:none;appearance:none;display:grid;place-items:center;width:20px;height:20px;margin:0;border:1.5px solid rgba(255,255,255,.85);border-radius:4px;background:rgba(20,8,11,.25);cursor:pointer;transition:background .2s,border-color .2s}
 .agree input::after{content:"";width:10px;height:5px;margin-top:-3px;border:solid var(--claret);border-width:0 0 2px 2px;transform:rotate(-45deg) scale(0);transition:transform .2s var(--ease)}
@@ -171,7 +151,6 @@ h1 em{display:block;font-style:normal;color:var(--coral)}
 .also{margin-top:10px;font-size:14px;line-height:20px;font-weight:500;opacity:.72}
 .also a:hover,.agree a:hover{opacity:1;color:var(--coral)}
 
-/* «Спасибо» на месте формы */
 .lead.done>:not(.thanks){display:none}
 .thanks{max-width:560px;font-size:17px;line-height:26px;font-weight:500}
 .thanks:focus{outline:0}
@@ -182,23 +161,17 @@ h1 em{display:block;font-style:normal;color:var(--coral)}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}}
 @keyframes settle{from{transform:scale(1.04)}}
 
-/* Компьютер: всё по центру. Заголовок одной строкой «Небольшие офисы в Сакраменто», под ним цена коралловым, на всю ширину;
-   «для кого» крупнее обычного; форма столбиком — повод, почта, кнопка, галочка; выгоды внизу экрана в ряд.
-   Затемнение ровное по всему фото, сильнее внизу под выгодами, без плашек */
 @media (min-width:900px){
-  /* Весь экран в один экран и на 1280×720 (V 08.11: выгоды обрезались снизу): отступы и размеры от высоты окна */
   .hero{align-items:center;text-align:center;padding-bottom:clamp(20px,4vh,44px)}
   .hero::after{background:linear-gradient(180deg,rgba(20,8,11,.62) 0%,rgba(20,8,11,.5) 45%,rgba(20,8,11,.72) 100%)}
   .bar{align-self:stretch;text-align:left}
   h1{margin-top:clamp(12px,4.5vh,64px);width:auto;font-size:clamp(40px,min(4.6vw,7.4vh),76px);line-height:1.04}
-  h1 br{display:none}   /* в тексте перед <br> пробел, строка «Небольшие офисы в Сакраменто» целиком */
+  h1 br{display:none}
   .sub{margin-top:clamp(6px,1.4vh,14px);font-size:clamp(18px,min(1.8vw,3vh),26px);line-height:1.3}
-  /* Форма одним блоком (V 08.11: «форму выдели»): тёмная полупрозрачная подложка ровно по форме, тонкая светлая кромка, коралловая черта сверху.
-     Не панель на пол-экрана и не размытие (V 04.11 отверг то и другое) */
   .lead{position:relative;width:min(100%,720px);margin-top:clamp(14px,3.2vh,36px);padding:clamp(14px,2.6vh,28px) 48px clamp(14px,2.4vh,24px);border-radius:24px;background:rgba(20,8,11,.62);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 24px 60px -24px rgba(20,8,11,.8)}
   .lead::before{content:"";position:absolute;top:0;left:50%;width:56px;height:3px;border-radius:0 0 3px 3px;background:var(--coral);transform:translateX(-50%)}
   .ask{font:600 clamp(18px,min(1.6vw,2.9vh),24px)/1.3 var(--head);margin-bottom:0}
-  .fields{flex-direction:column;align-items:center;gap:clamp(10px,2vh,20px)}   /* V 08.11: почта, под ней кнопка, под ней галочка — столбиком */
+  .fields{flex-direction:column;align-items:center;gap:clamp(10px,2vh,20px)}
   .fields .fld{flex:none;width:min(100%,480px);text-align:left}
   .book{height:clamp(50px,7vh,60px)}
   .book i{width:clamp(36px,5vh,42px);height:clamp(36px,5vh,42px)}
@@ -207,13 +180,12 @@ h1 em{display:block;font-style:normal;color:var(--coral)}
   .agree{display:inline-flex;margin-top:clamp(10px,1.8vh,16px)}
   .also{margin-top:6px;font-size:13px}
   .thanks{margin:0 auto}
-  /* Выгоды внизу в ряд, плотно: коралловый линейный значок слева от заголовка вместо черты, пояснение под заголовком */
   .perks{margin-top:auto;padding-top:clamp(14px,3vh,32px);width:min(100%,1080px);gap:16px 48px;text-align:left}
   .perks strong{font-size:clamp(20px,min(1.7vw,3.2vh),26px)}
   .perks span{margin-top:4px}
 }
 @media (max-width:899px){
-  h1,.sub,.perks,.lead{animation:none}   /* на телефоне слова сразу на месте, без всплытия */
+  h1,.sub,.perks,.lead{animation:none}
   .logo{font-size:min(22px,5.6vw)}
   .tag{display:none}
   h1{margin-top:16px;font-size:min(40px,9vw)}
@@ -230,7 +202,6 @@ h1 em{display:block;font-style:normal;color:var(--coral)}
   <div class="bar"><a class="logo" href="#top">Madison</a><span class="tag" data-en="Offices for&nbsp;rent<br>Sacramento, CA" data-es="Oficinas en&nbsp;renta<br>Sacramento, CA">Офисы в&nbsp;аренду<br>Сакраменто</span><span class="tag">5345 Madison Ave</span></div>
   <h1 data-en="Secure private offices <br>in&nbsp;Sacramento <em>from&nbsp;$500 a&nbsp;month</em>" data-es="Oficinas seguras <br>en&nbsp;Sacramento <em>desde&nbsp;$500 al&nbsp;mes</em>">Безопасные офисы <br>в&nbsp;Сакраменто <em>от&nbsp;$500 в&nbsp;месяц</em></h1>
   <p class="sub" data-en="For law, medical, and real estate offices, salons, and other small businesses" data-es="Para despachos, consultorios, bienes raíces, salones de belleza y&nbsp;pequeños negocios">Для врачей, юристов, риелторов, мастеров и&nbsp;небольшого бизнеса</p>
-  <!-- Первый экран про аренду, как у now (V 08.11: оффер формы не меняет смысл экрана). Про чек-лист только форма: почта за чек-лист. Отправка в site/code/lead.js («ОТПРАВКА В BREVO»), после неё на месте формы #lead-sent — «спасибо» -->
   <form class="lead" id="lead" data-send="brevo" novalidate>
     <p class="ask" data-en="Enter your email and we'll send you a free checklist: “How to Start a Business in&nbsp;Sacramento”" data-es="Deje su correo y&nbsp;le enviamos gratis la guía paso a paso “Cómo abrir un negocio en&nbsp;Sacramento”">Оставьте почту и&nbsp;получите бесплатный чек‑лист «Как открыть бизнес в&nbsp;Сакраменто»</p>
     <div class="fields" id="lead-fields">
@@ -253,15 +224,11 @@ h1 em{display:block;font-style:normal;color:var(--coral)}
     <li><svg class="ico" width="28" height="28" aria-hidden="true"><use href="#i-quiet"/></svg><strong data-en="Quiet" data-es="Sin ruido">Тишина</strong><span data-en="Soundproofed rooms in a former radio station building" data-es="Oficinas aisladas del ruido: aquí había estaciones de radio">Шумоизоляция: здесь работали радиостанции</span></li>
   </ul>
 </header></template>
-<template id="hero-church"><style>/* Общий вид первых экранов по видам дела (church, lawyer, realtor, salon, therapy, studio, trucking): раскладка и отступы как у now.css, без печати.
-   Экран подключает его строкой @import "parts/base.css"; (сборка вставляет файл, tools/build.py) и ниже меняет только своё: снимок, затемнение, место текста.
-   Снимок на весь экран, фокус кадра --focus, затемнение слева под словами */
-.hero{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;min-height:100vh;min-height:100svh;padding:0 var(--m) clamp(28px,5vh,48px);color:#fff;text-shadow:0 1px 2px rgba(20,8,11,.35),0 2px 20px rgba(20,8,11,.4);overflow:hidden;overflow:clip}
+<template id="hero-church"><style>.hero{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;min-height:100vh;min-height:100svh;padding:0 var(--m) clamp(28px,5vh,48px);color:#fff;text-shadow:0 1px 2px rgba(20,8,11,.35),0 2px 20px rgba(20,8,11,.4);overflow:hidden;overflow:clip}
 .hero .photo{position:absolute;z-index:-2;inset:0;animation:settle 2.4s cubic-bezier(.16,1,.3,1) both}
 .hero .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--focus,50% 50%)}
 .hero::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(100deg,rgba(20,8,11,.86) 0%,rgba(20,8,11,.66) 36%,rgba(20,8,11,.3) 58%,rgba(20,8,11,0) 76%)}
 
-/* Шапка: название, что здесь и адрес мелко, как у ConvertMonster. Звонок, WhatsApp, язык и меню справа в углу (site/page.html) */
 .bar{display:flex;align-items:center;gap:16px;height:var(--bar)}
 .logo{font-size:26px;line-height:28px;font-weight:600}
 .tag{padding-left:16px;border-left:1px solid color-mix(in srgb,currentColor 40%,transparent);font:700 11px/14px var(--text);letter-spacing:.16em;text-transform:uppercase}
@@ -270,38 +237,27 @@ h1{margin-top:clamp(32px,14vh,140px);width:max-content;max-width:100%;font-size:
 h1 em{display:block;font-style:normal;color:var(--coral)}
 .sub{margin-top:12px;font-size:21px;line-height:30px;font-weight:600;animation:rise 1s .25s cubic-bezier(.16,1,.3,1) both}
 
-/* Отступы лесенкой: заголовок и подзаголовок вплотную, выгоды и кнопка отбиты одинаково (--step).
-   Три выгоды плотным блоком: коралловый линейный значок (общий набор в site/page.html), крупный заголовок, бледное пояснение.
-   Без <b>: в .cut его забирают полосы ворот (styles.css) */
 .hero{--step:clamp(28px,4.4vh,40px)}
 .perks{display:grid;grid-template-columns:repeat(3,max-content);gap:20px 56px;margin-top:var(--step);padding:0;list-style:none;animation:rise 1s .35s cubic-bezier(.16,1,.3,1) both}
-/* Значок слева от заголовка вместо коралловой черты, как у checklist (V 08.11), пояснение под заголовком.
-   Колонки по ширине содержимого, промежуток между ними одинаковый (V 09.11: равные колонки с длинной «Безопасностью» смотрелись криво) */
 .perks li{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;align-content:start}
 .perks strong{display:block;font:600 clamp(22px,1.8vw,26px)/1.15 var(--head);letter-spacing:-.01em}
 .perks span{grid-column:2;display:block;max-width:15.5em;margin-top:6px;font-size:14px;line-height:20px;font-weight:500;opacity:.78}
 
-/* Заявка под выгодами (V и Рома 09.11, как на Exit 168): необязательное «когда удобно», под ним три кнопки, все видны сразу.
-   Главная — объёмная коралловая «Написать в WhatsApp», рядом SMS и звонок контуром. Логика — site/code/lead.js */
 .lead{width:min(100%,860px);margin-top:var(--step);animation:rise 1s .45s cubic-bezier(.16,1,.3,1) both}
 .when{width:min(100%,420px);margin-bottom:22px}
 .ways{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
-/* Кнопка выпуклая, но спокойная: мягкий свет сверху, тень под ней, при наведении приподнимается, при нажатии вдавливается */
 .book{display:inline-flex;align-items:center;gap:20px;height:64px;padding:0 10px 0 30px;border-radius:999px;background:linear-gradient(180deg,#f58b72,var(--coral) 52%,#e2654b);color:var(--claret);font:700 15px/20px var(--text);letter-spacing:1.4px;text-transform:uppercase;text-shadow:none;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 0 rgba(110,30,20,.2),0 1px 2px rgba(20,8,11,.35),0 12px 28px -10px rgba(20,8,11,.8);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
 .book:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 0 rgba(110,30,20,.2),0 2px 4px rgba(20,8,11,.3),0 18px 36px -12px rgba(20,8,11,.85)}
 .book:active{transform:translateY(1px);box-shadow:inset 0 2px 6px rgba(110,30,20,.35),0 1px 2px rgba(20,8,11,.35)}
 .book i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--claret);color:var(--coral);box-shadow:inset 0 1px 3px rgba(0,0,0,.4);transition:transform .3s var(--ease)}
 .book:hover i{transform:rotate(-8deg) scale(1.06)}
-/* SMS и звонок: тот же размер шрифта, контур вместо заливки, значок коралловой линией (.ico в styles.css) */
 .way{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 22px 0 18px;border:1px solid rgba(255,255,255,.55);border-radius:999px;background:rgba(20,8,11,.18);color:#fff;font:700 14px/20px var(--text);letter-spacing:1.2px;text-transform:uppercase;white-space:nowrap;transition:background .25s,border-color .25s}
 .way:hover{background:rgba(20,8,11,.4);border-color:#fff}
 .way .ico{width:22px;height:22px}
 .num{letter-spacing:.04em;white-space:nowrap}
 .book:focus-visible,.way:focus-visible{outline:2px solid #fff;outline-offset:3px}
-/* Компьютер (мышь): с него не позвонить и не отправить SMS — эти кнопки прячем, звонок и так в шапке */
 @media (hover:hover) and (pointer:fine){.ways>.way{display:none}}
 .note{margin-top:14px;font-size:14px;line-height:20px;font-weight:500;opacity:.78}
-/* Компьютер: панель вместо перехода — QR-код на белом (иначе камера не прочтёт), рядом что с ним делать */
 .desk{display:flex;gap:28px;align-items:center;margin-top:24px;animation:rise .6s cubic-bezier(.16,1,.3,1) both}
 .desk[hidden]{display:none}
 .qr{flex:none;width:176px;padding:10px;border-radius:6px;background:#fff;box-shadow:0 12px 28px -12px rgba(20,8,11,.8)}
@@ -321,7 +277,7 @@ h1 em{display:block;font-style:normal;color:var(--coral)}
 
 
 @media (max-width:899px){
-  h1,.sub,.perks,.lead{animation:none}   /* на телефоне слова сразу на месте, без всплытия */
+  h1,.sub,.perks,.lead{animation:none}
   .logo{font-size:min(22px,5.6vw)}
   .tag{display:none}
   h1{margin-top:16px;font-size:min(40px,9vw)}
@@ -330,20 +286,16 @@ h1 em{display:block;font-style:normal;color:var(--coral)}
   .perks strong{font-size:22px;line-height:26px}
   .lead{margin-top:28px}
   .when{width:100%}
-  .when span{font-size:min(15px,4vw);white-space:nowrap}   /* подпись в одну строку, иначе наезжает на черту */
+  .when span{font-size:min(15px,4vw);white-space:nowrap}
   .ways{flex-direction:column;align-items:stretch;gap:10px}
   .book{justify-content:space-between;padding-left:24px;font-size:14px;letter-spacing:1px}
   .way{justify-content:center}
 }
-/* Узкий телефон: в углу звонок, WhatsApp, язык и меню, название меньше, чтобы не уйти под них */
 @media (max-width:419px){.logo{font-size:18px}}
-/* Церковь (?hero=church): снимок зала с расстановкой, подпись «Пример расстановки» в правом нижнем углу */
 .hero{--focus:55% 60%}
 .staged{position:absolute;right:var(--m);bottom:20px;font:600 13px/18px var(--text);letter-spacing:.06em;opacity:.9}
 @media (max-width:899px){.staged{position:static;align-self:flex-end;margin-top:20px}}</style>
 <header class="hero" id="top" data-tone="claret">
-  <!-- Первый экран для церквей, только по ссылке ?hero=church (реклама Google, V 13.11). Раскладка как у now, без печати.
-       Снимок — настоящий зал cl-22, Codex добавил стулья и кафедру (как на баннерах, research/реклама-facebook/2026-11/), поэтому подпись «Пример расстановки» -->
   <div class="photo"><picture><source media="(min-width:900px)" srcset="img/hall.webp"><img src="img/hall-900.webp" width="1448" height="1086" fetchpriority="high" alt="Зал с деревянным потолком и подвесными лампами, в нём ряды стульев и кафедра" data-en-alt="A hall with a wood ceiling and hanging lights, set up with rows of chairs and a lectern" data-es-alt="Un salón con techo de madera y lámparas colgantes, con filas de sillas y un atril"></picture></div>
   <div class="bar"><a class="logo" href="#top">Madison</a><span class="tag" data-en="Church space for lease<br>Sacramento, CA" data-es="Local para iglesia<br>Sacramento, CA">Зал в&nbsp;аренду<br>Сакраменто</span><span class="tag">5345 Madison Ave</span></div>
   <h1 data-en="Space for a small church <br>in&nbsp;Sacramento <em>$2,700 a&nbsp;month</em>" data-es="Local para una iglesia pequeña <br>en&nbsp;Sacramento <em>$2,700 al&nbsp;mes</em>">Зал для небольшой церкви <br>в&nbsp;Сакраменто <em>$2,700 в&nbsp;месяц</em></h1>
@@ -353,9 +305,6 @@ h1 em{display:block;font-style:normal;color:var(--coral)}
     <li><svg class="ico" width="28" height="28" aria-hidden="true"><use href="#i-park"/></svg><strong data-en="Gated parking" data-es="Estacionamiento cercado">Парковка</strong><span data-en="Members park inside the gated lot next to the building" data-es="Los carros se quedan dentro del estacionamiento cercado, junto al edificio">Машины ставите на&nbsp;закрытой территории у&nbsp;здания</span></li>
     <li><svg class="ico" width="28" height="28" aria-hidden="true"><use href="#i-window"/></svg><strong data-en="Your own space" data-es="Espacio propio">Свой зал</strong><span data-en="Empty, with windows. Set up the seating however you like" data-es="Vacío y con ventanas. Acomode las sillas como guste">Пустой, с&nbsp;окнами: расставите стулья, как удобно</span></li>
   </ul>
-  <!-- Заявка (V и Рома 09.11, как на Exit 168): человек пишет или звонит сам, готовый текст на языке сайта. Логика — site/code/lead.js.
-       На компьютере SMS и звонка нет (V 09.11: с компьютера не позвонить), звонок и так в шапке;
-       WhatsApp там открывает панель #lead-desk: QR-код для телефона, скопировать, WhatsApp здесь, номер -->
   <form class="lead" id="lead" novalidate>
     <label class="fld when"><input name="when" maxlength="120" autocomplete="off" placeholder=" "><span data-en="Best time for a tour (optional)" data-es="¿Cuándo le gustaría venir? (opcional)">Когда удобно посмотреть (необязательно)</span></label>
     <div class="ways">
@@ -376,15 +325,11 @@ h1 em{display:block;font-style:normal;color:var(--coral)}
   </form>
   <p class="staged" data-en="Example layout" data-es="Ejemplo de distribución">Пример расстановки</p>
 </header></template>
-<template id="hero-lawyer"><style>/* Общий вид первых экранов по видам дела (church, lawyer, realtor, salon, therapy, studio, trucking): раскладка и отступы как у now.css, без печати.
-   Экран подключает его строкой @import "parts/base.css"; (сборка вставляет файл, tools/build.py) и ниже меняет только своё: снимок, затемнение, место текста.
-   Снимок на весь экран, фокус кадра --focus, затемнение слева под словами */
-.hero{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;min-height:100vh;min-height:100svh;padding:0 var(--m) clamp(28px,5vh,48px);color:#fff;text-shadow:0 1px 2px rgba(20,8,11,.35),0 2px 20px rgba(20,8,11,.4);overflow:hidden;overflow:clip}
+<template id="hero-lawyer"><style>.hero{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;min-height:100vh;min-height:100svh;padding:0 var(--m) clamp(28px,5vh,48px);color:#fff;text-shadow:0 1px 2px rgba(20,8,11,.35),0 2px 20px rgba(20,8,11,.4);overflow:hidden;overflow:clip}
 .hero .photo{position:absolute;z-index:-2;inset:0;animation:settle 2.4s cubic-bezier(.16,1,.3,1) both}
 .hero .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--focus,50% 50%)}
 .hero::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(100deg,rgba(20,8,11,.86) 0%,rgba(20,8,11,.66) 36%,rgba(20,8,11,.3) 58%,rgba(20,8,11,0) 76%)}
 
-/* Шапка: название, что здесь и адрес мелко, как у ConvertMonster. Звонок, WhatsApp, язык и меню справа в углу (site/page.html) */
 .bar{display:flex;align-items:center;gap:16px;height:var(--bar)}
 .logo{font-size:26px;line-height:28px;font-weight:600}
 .tag{padding-left:16px;border-left:1px solid color-mix(in srgb,currentColor 40%,transparent);font:700 11px/14px var(--text);letter-spacing:.16em;text-transform:uppercase}
@@ -393,38 +338,27 @@ h1{margin-top:clamp(32px,14vh,140px);width:max-content;max-width:100%;font-size:
 h1 em{display:block;font-style:normal;color:var(--coral)}
 .sub{margin-top:12px;font-size:21px;line-height:30px;font-weight:600;animation:rise 1s .25s cubic-bezier(.16,1,.3,1) both}
 
-/* Отступы лесенкой: заголовок и подзаголовок вплотную, выгоды и кнопка отбиты одинаково (--step).
-   Три выгоды плотным блоком: коралловый линейный значок (общий набор в site/page.html), крупный заголовок, бледное пояснение.
-   Без <b>: в .cut его забирают полосы ворот (styles.css) */
 .hero{--step:clamp(28px,4.4vh,40px)}
 .perks{display:grid;grid-template-columns:repeat(3,max-content);gap:20px 56px;margin-top:var(--step);padding:0;list-style:none;animation:rise 1s .35s cubic-bezier(.16,1,.3,1) both}
-/* Значок слева от заголовка вместо коралловой черты, как у checklist (V 08.11), пояснение под заголовком.
-   Колонки по ширине содержимого, промежуток между ними одинаковый (V 09.11: равные колонки с длинной «Безопасностью» смотрелись криво) */
 .perks li{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;align-content:start}
 .perks strong{display:block;font:600 clamp(22px,1.8vw,26px)/1.15 var(--head);letter-spacing:-.01em}
 .perks span{grid-column:2;display:block;max-width:15.5em;margin-top:6px;font-size:14px;line-height:20px;font-weight:500;opacity:.78}
 
-/* Заявка под выгодами (V и Рома 09.11, как на Exit 168): необязательное «когда удобно», под ним три кнопки, все видны сразу.
-   Главная — объёмная коралловая «Написать в WhatsApp», рядом SMS и звонок контуром. Логика — site/code/lead.js */
 .lead{width:min(100%,860px);margin-top:var(--step);animation:rise 1s .45s cubic-bezier(.16,1,.3,1) both}
 .when{width:min(100%,420px);margin-bottom:22px}
 .ways{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
-/* Кнопка выпуклая, но спокойная: мягкий свет сверху, тень под ней, при наведении приподнимается, при нажатии вдавливается */
 .book{display:inline-flex;align-items:center;gap:20px;height:64px;padding:0 10px 0 30px;border-radius:999px;background:linear-gradient(180deg,#f58b72,var(--coral) 52%,#e2654b);color:var(--claret);font:700 15px/20px var(--text);letter-spacing:1.4px;text-transform:uppercase;text-shadow:none;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 0 rgba(110,30,20,.2),0 1px 2px rgba(20,8,11,.35),0 12px 28px -10px rgba(20,8,11,.8);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
 .book:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 0 rgba(110,30,20,.2),0 2px 4px rgba(20,8,11,.3),0 18px 36px -12px rgba(20,8,11,.85)}
 .book:active{transform:translateY(1px);box-shadow:inset 0 2px 6px rgba(110,30,20,.35),0 1px 2px rgba(20,8,11,.35)}
 .book i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--claret);color:var(--coral);box-shadow:inset 0 1px 3px rgba(0,0,0,.4);transition:transform .3s var(--ease)}
 .book:hover i{transform:rotate(-8deg) scale(1.06)}
-/* SMS и звонок: тот же размер шрифта, контур вместо заливки, значок коралловой линией (.ico в styles.css) */
 .way{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 22px 0 18px;border:1px solid rgba(255,255,255,.55);border-radius:999px;background:rgba(20,8,11,.18);color:#fff;font:700 14px/20px var(--text);letter-spacing:1.2px;text-transform:uppercase;white-space:nowrap;transition:background .25s,border-color .25s}
 .way:hover{background:rgba(20,8,11,.4);border-color:#fff}
 .way .ico{width:22px;height:22px}
 .num{letter-spacing:.04em;white-space:nowrap}
 .book:focus-visible,.way:focus-visible{outline:2px solid #fff;outline-offset:3px}
-/* Компьютер (мышь): с него не позвонить и не отправить SMS — эти кнопки прячем, звонок и так в шапке */
 @media (hover:hover) and (pointer:fine){.ways>.way{display:none}}
 .note{margin-top:14px;font-size:14px;line-height:20px;font-weight:500;opacity:.78}
-/* Компьютер: панель вместо перехода — QR-код на белом (иначе камера не прочтёт), рядом что с ним делать */
 .desk{display:flex;gap:28px;align-items:center;margin-top:24px;animation:rise .6s cubic-bezier(.16,1,.3,1) both}
 .desk[hidden]{display:none}
 .qr{flex:none;width:176px;padding:10px;border-radius:6px;background:#fff;box-shadow:0 12px 28px -12px rgba(20,8,11,.8)}
@@ -444,7 +378,7 @@ h1 em{display:block;font-style:normal;color:var(--coral)}
 
 
 @media (max-width:899px){
-  h1,.sub,.perks,.lead{animation:none}   /* на телефоне слова сразу на месте, без всплытия */
+  h1,.sub,.perks,.lead{animation:none}
   .logo{font-size:min(22px,5.6vw)}
   .tag{display:none}
   h1{margin-top:16px;font-size:min(40px,9vw)}
@@ -453,21 +387,17 @@ h1 em{display:block;font-style:normal;color:var(--coral)}
   .perks strong{font-size:22px;line-height:26px}
   .lead{margin-top:28px}
   .when{width:100%}
-  .when span{font-size:min(15px,4vw);white-space:nowrap}   /* подпись в одну строку, иначе наезжает на черту */
+  .when span{font-size:min(15px,4vw);white-space:nowrap}
   .ways{flex-direction:column;align-items:stretch;gap:10px}
   .book{justify-content:space-between;padding-left:24px;font-size:14px;letter-spacing:1px}
   .way{justify-content:center}
 }
-/* Узкий телефон: в углу звонок, WhatsApp, язык и меню, название меньше, чтобы не уйти под них */
 @media (max-width:419px){.logo{font-size:18px}}
-/* Юристы (?hero=lawyer): слова слева, как у church. Снимок переговорной в краске страницы — серый кадр, приглушённо подкрашенный винным:
-   строже и тише остальных экранов, стол с креслами справа остаётся читаемым */
 .hero{--focus:62% 64%}
 .hero .photo img{filter:grayscale(1) contrast(1.06) brightness(.95)}
 .hero .photo::after{content:"";position:absolute;inset:0;background:var(--claret);mix-blend-mode:color;opacity:.6}
 .hero::after{background:linear-gradient(100deg,rgba(20,8,11,.88) 0%,rgba(20,8,11,.66) 38%,rgba(20,8,11,.18) 64%,rgba(20,8,11,0) 80%)}</style>
 <header class="hero" id="top" data-tone="claret">
-  <!-- Первый экран только по ссылке ?hero=lawyer (реклама Google, V 14.11), устроен как church. Юристы и адвокаты. Снимок — настоящая переговорная fb-16 (стол и кресла могли уже убрать, но переговорная для арендаторов есть по объявлению) -->
   <div class="photo"><picture><source media="(min-width:900px)" srcset="img/lawyer.webp"><img src="img/lawyer-900.webp" width="1920" height="1440" fetchpriority="high" alt="Переговорная: овальный деревянный стол и бордовые кресла" data-en-alt="Conference room with an oval wood table and burgundy chairs" data-es-alt="Sala de juntas con mesa ovalada de madera y sillas color vino"></picture></div>
   <div class="bar"><a class="logo" href="#top">Madison</a><span class="tag" data-en="Law office space<br>Sacramento, CA" data-es="Oficinas para abogados<br>Sacramento, CA">Офис для&nbsp;юриста<br>Сакраменто</span><span class="tag">5345 Madison Ave</span></div>
   <h1 data-en="A private law office <br>with a&nbsp;conference room <em>from&nbsp;$500 a&nbsp;month</em>" data-es="Oficina privada para abogados <br>con sala de juntas <em>desde&nbsp;$500 al&nbsp;mes</em>">Офис юриста с&nbsp;переговорной <br>для&nbsp;встреч с&nbsp;клиентами <em>от&nbsp;$500 в&nbsp;месяц</em></h1>
@@ -477,9 +407,6 @@ h1 em{display:block;font-style:normal;color:var(--coral)}
     <li><svg class="ico" width="28" height="28" aria-hidden="true"><use href="#i-safe"/></svg><strong data-en="Security" data-es="Seguridad">Безопасность</strong><span data-en="Fenced lot, gated entry, security cameras" data-es="Propiedad cercada, entrada con portón y&nbsp;cámaras">Забор по&nbsp;всему периметру, въезд через ворота, камеры</span></li>
     <li><svg class="ico" width="28" height="28" aria-hidden="true"><use href="#i-quiet"/></svg><strong data-en="Quiet" data-es="Sin ruido">Тишина</strong><span data-en="It's a former radio station building. Hear for yourself on a tour" data-es="Antes aquí había estaciones de radio. Compruebe el silencio cuando venga">Здесь работали радиостанции. Тишину проверите на&nbsp;просмотре</span></li>
   </ul>
-  <!-- Заявка (V и Рома 09.11, как на Exit 168): человек пишет или звонит сам, готовый текст на языке сайта. Логика — site/code/lead.js.
-       На компьютере SMS и звонка нет (V 09.11: с компьютера не позвонить), звонок и так в шапке;
-       WhatsApp там открывает панель #lead-desk: QR-код для телефона, скопировать, WhatsApp здесь, номер -->
   <form class="lead" id="lead" novalidate>
     <label class="fld when"><input name="when" maxlength="120" autocomplete="off" placeholder=" "><span data-en="Best time for a tour (optional)" data-es="¿Cuándo le gustaría venir? (opcional)">Когда удобно посмотреть (необязательно)</span></label>
     <div class="ways">
@@ -499,18 +426,11 @@ h1 em{display:block;font-style:normal;color:var(--coral)}
     </div>
   </form>
 </header></template>
-<template id="hero-now"><style>/* Первый экран как у Lucid (выбор V 04.11 из трёх вариантов), содержание по схеме лендингов ConvertMonster (research/дизайн/первый-экран-как-делают/).
-   Фото фасада на весь экран, затемнение только слева под словами, плашек нет.
-   Текст белый с мягкой тенью у букв, чтобы читался с одного взгляда (V 04.11: «текст сливается с изображением»). Шапка: название, что здесь и адрес.
-   Заголовок с ценой, строка «кому», три выгоды (жирный заголовок и строка пояснения), под ними объёмная кнопка, рядом с ней раскрываются
-   кнопки заявки (V 04.11: «красивую кнопку, выпуклую»; 09.11 — WhatsApp, SMS и звонок вместо имени и телефона). Бонус — коралловая печать на фото, как круг у Žít Braník.
-   Картинка фасада Nano Banana Pro по снимку cl-10 (content/facts.md). Внизу фото кончается ровной линией, ниже винное поле, как у Žít Braník (V 05.11) */
-.hero{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;min-height:100vh;min-height:100svh;padding:0 var(--m) clamp(28px,5vh,48px);color:#fff;text-shadow:0 1px 2px rgba(20,8,11,.35),0 2px 20px rgba(20,8,11,.4);overflow:hidden;overflow:clip}
+<template id="hero-now"><style>.hero{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;min-height:100vh;min-height:100svh;padding:0 var(--m) clamp(28px,5vh,48px);color:#fff;text-shadow:0 1px 2px rgba(20,8,11,.35),0 2px 20px rgba(20,8,11,.4);overflow:hidden;overflow:clip}
 .hero .photo{position:absolute;z-index:-2;inset:0;animation:settle 2.4s cubic-bezier(.16,1,.3,1) both}
 .hero .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 15%}
 .hero::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(100deg,rgba(20,8,11,.86) 0%,rgba(20,8,11,.66) 36%,rgba(20,8,11,.3) 58%,rgba(20,8,11,0) 76%)}
 
-/* Шапка: название, что здесь и адрес мелко, как у ConvertMonster. Звонок, WhatsApp, язык и меню справа в углу (site/page.html) */
 .bar{display:flex;align-items:center;gap:16px;height:var(--bar)}
 .logo{font-size:26px;line-height:28px;font-weight:600}
 .tag{padding-left:16px;border-left:1px solid color-mix(in srgb,currentColor 40%,transparent);font:700 11px/14px var(--text);letter-spacing:.16em;text-transform:uppercase}
@@ -519,38 +439,27 @@ h1{margin-top:clamp(32px,14vh,140px);width:max-content;max-width:100%;font-size:
 h1 em{display:block;font-style:normal;color:var(--coral)}
 .sub{margin-top:12px;font-size:21px;line-height:30px;font-weight:600;animation:rise 1s .25s cubic-bezier(.16,1,.3,1) both}
 
-/* Отступы лесенкой: заголовок и подзаголовок вплотную, выгоды и кнопка отбиты одинаково (--step).
-   Три выгоды плотным блоком: коралловый линейный значок (общий набор в site/page.html), крупный заголовок, бледное пояснение.
-   Без <b>: в .cut его забирают полосы ворот (styles.css) */
 .hero{--step:clamp(28px,4.4vh,40px)}
 .perks{display:grid;grid-template-columns:repeat(3,max-content);gap:20px 56px;margin-top:var(--step);padding:0;list-style:none;animation:rise 1s .35s cubic-bezier(.16,1,.3,1) both}
-/* Значок слева от заголовка вместо коралловой черты, как у checklist (V 08.11), пояснение под заголовком.
-   Колонки по ширине содержимого, промежуток между ними одинаковый (V 09.11: равные колонки с длинной «Безопасностью» смотрелись криво) */
 .perks li{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;align-content:start}
 .perks strong{display:block;font:600 clamp(22px,1.8vw,26px)/1.15 var(--head);letter-spacing:-.01em}
 .perks span{grid-column:2;display:block;max-width:15.5em;margin-top:6px;font-size:14px;line-height:20px;font-weight:500;opacity:.78}
 
-/* Заявка под выгодами (V и Рома 09.11, как на Exit 168): необязательное «когда удобно», под ним три кнопки, все видны сразу.
-   Главная — объёмная коралловая «Написать в WhatsApp», рядом SMS и звонок контуром. Логика — site/code/lead.js */
 .lead{width:min(100%,860px);margin-top:var(--step);animation:rise 1s .45s cubic-bezier(.16,1,.3,1) both}
 .when{width:min(100%,420px);margin-bottom:22px}
 .ways{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
-/* Кнопка выпуклая, но спокойная: мягкий свет сверху, тень под ней, при наведении приподнимается, при нажатии вдавливается */
 .book{display:inline-flex;align-items:center;gap:20px;height:64px;padding:0 10px 0 30px;border-radius:999px;background:linear-gradient(180deg,#f58b72,var(--coral) 52%,#e2654b);color:var(--claret);font:700 15px/20px var(--text);letter-spacing:1.4px;text-transform:uppercase;text-shadow:none;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 0 rgba(110,30,20,.2),0 1px 2px rgba(20,8,11,.35),0 12px 28px -10px rgba(20,8,11,.8);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
 .book:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 0 rgba(110,30,20,.2),0 2px 4px rgba(20,8,11,.3),0 18px 36px -12px rgba(20,8,11,.85)}
 .book:active{transform:translateY(1px);box-shadow:inset 0 2px 6px rgba(110,30,20,.35),0 1px 2px rgba(20,8,11,.35)}
 .book i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--claret);color:var(--coral);box-shadow:inset 0 1px 3px rgba(0,0,0,.4);transition:transform .3s var(--ease)}
 .book:hover i{transform:rotate(-8deg) scale(1.06)}
-/* SMS и звонок: тот же размер шрифта, контур вместо заливки, значок коралловой линией (.ico в styles.css) */
 .way{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 22px 0 18px;border:1px solid rgba(255,255,255,.55);border-radius:999px;background:rgba(20,8,11,.18);color:#fff;font:700 14px/20px var(--text);letter-spacing:1.2px;text-transform:uppercase;white-space:nowrap;transition:background .25s,border-color .25s}
 .way:hover{background:rgba(20,8,11,.4);border-color:#fff}
 .way .ico{width:22px;height:22px}
 .num{letter-spacing:.04em;white-space:nowrap}
 .book:focus-visible,.way:focus-visible{outline:2px solid #fff;outline-offset:3px}
-/* Компьютер (мышь): с него не позвонить и не отправить SMS — эти кнопки прячем, звонок и так в шапке */
 @media (hover:hover) and (pointer:fine){.ways>.way{display:none}}
 .note{margin-top:14px;font-size:14px;line-height:20px;font-weight:500;opacity:.78}
-/* Компьютер: панель вместо перехода — QR-код на белом (иначе камера не прочтёт), рядом что с ним делать */
 .desk{display:flex;gap:28px;align-items:center;margin-top:24px;animation:rise .6s cubic-bezier(.16,1,.3,1) both}
 .desk[hidden]{display:none}
 .qr{flex:none;width:176px;padding:10px;border-radius:6px;background:#fff;box-shadow:0 12px 28px -12px rgba(20,8,11,.8)}
@@ -559,20 +468,16 @@ h1 em{display:block;font-style:normal;color:var(--coral)}
 .desk-text .way{height:48px;padding:0 20px}
 .desk .also{font-weight:500;opacity:.78}
 
-/* Печать с бонусом на конце строки с ценой, как наклейка на ценник: строки заголовка заданы переносами, рамка заголовка по самой длинной,
-   печать чуть заходит на её конец. По кругу медленно вращается текст, в середине кого подключим */
 .head{position:relative;width:max-content;max-width:100%}
 .seal{--s:clamp(104px,8.6vw,128px);position:absolute;right:calc(var(--s)*-.82);bottom:calc(var(--s)*.12);display:grid;place-items:center;width:var(--s);aspect-ratio:1;margin:0;border-radius:50%;background:var(--coral);color:var(--claret);text-shadow:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 24px -10px rgba(20,8,11,.7);transform:rotate(-12deg);animation:stamp .9s .8s cubic-bezier(.34,1.56,.64,1) both}
 .seal::before{content:"";position:absolute;inset:18%;border:1px solid rgba(69,28,37,.4);border-radius:50%}
 .seal .ring{position:absolute;inset:0;width:100%;height:100%;animation:spin 48s linear infinite}
 .seal text{font:700 14px var(--text);text-transform:uppercase;fill:currentColor}
 .seal>span{max-width:58%;font:700 clamp(11px,.9vw,13px)/1.15 var(--text);text-align:center}
-/* По-испански в середине длинное слово «recepcionista»: буквы мельче, чтобы не вылезало за внутренний круг */
 :lang(es) .seal>span{max-width:62%;font-size:clamp(10px,.78vw,11px)}
 @keyframes spin{to{transform:rotate(1turn)}}
 @keyframes stamp{from{opacity:0;transform:rotate(-40deg) scale(.6)}}
 @media (prefers-reduced-motion:reduce){.seal .ring{animation:none}}
-/* По-английски и по-испански последняя строка заголовка самая длинная, печать отходит вправо, чтобы не закрывать «month» и «mes» */
 @media (min-width:900px){:lang(en) .seal,:lang(es) .seal{right:calc(var(--s)*-1.02)}}
 .fld{position:relative;display:block;padding-top:22px;cursor:text;box-shadow:inset 0 -1px color-mix(in srgb,currentColor 60%,transparent)}
 .fld::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:currentColor;transform:scaleX(0);transform-origin:0 50%;transition:transform .45s var(--ease)}
@@ -584,7 +489,7 @@ h1 em{display:block;font-style:normal;color:var(--coral)}
 @keyframes settle{from{transform:scale(1.04)}}
 
 @media (max-width:899px){
-  h1,.sub,.perks,.lead{animation:none}   /* на телефоне слова сразу на месте, без всплытия */
+  h1,.sub,.perks,.lead{animation:none}
   .logo{font-size:min(22px,5.6vw)}
   .tag{display:none}
   h1{margin-top:16px;font-size:min(40px,9vw)}
@@ -593,14 +498,13 @@ h1 em{display:block;font-style:normal;color:var(--coral)}
   .perks strong{font-size:22px;line-height:26px}
   .lead{margin-top:28px}
   .when{width:100%}
-  .when span{font-size:min(15px,4vw);white-space:nowrap}   /* подпись в одну строку, иначе наезжает на черту */
+  .when span{font-size:min(15px,4vw);white-space:nowrap}
   .ways{flex-direction:column;align-items:stretch;gap:10px}
   .book{justify-content:space-between;padding-left:24px;font-size:14px;letter-spacing:1px}
   .way{justify-content:center}
   .head{display:contents}
   .seal{--s:112px;position:relative;right:auto;bottom:auto;order:1;align-self:flex-end;margin-top:24px}
 }
-/* Узкий телефон: в углу звонок, WhatsApp, язык и меню, название меньше, чтобы не уйти под них */
 @media (max-width:419px){.logo{font-size:18px}}</style>
 <header class="hero" id="top" data-tone="claret">
   <div class="photo"><picture><source media="(min-width:900px)" srcset="img/building.webp"><img src="img/building-900.webp" width="1448" height="1086" fetchpriority="high" alt="Длинный фасад одноэтажного кирпичного здания с тёмными окнами, перед ним живая изгородь" data-en-alt="A long, single-story brick building with dark windows and a hedge along the front" data-es-alt="Fachada larga de un edificio de ladrillo de un solo piso, con ventanas oscuras y arbustos al frente"></picture></div>
@@ -612,9 +516,6 @@ h1 em{display:block;font-style:normal;color:var(--coral)}
     <li><svg class="ico" width="28" height="28" aria-hidden="true"><use href="#i-hours"/></svg><strong data-en="24/7" data-es="24/7">24/7</strong><span data-en="Tenant access day or night, with gated parking" data-es="Acceso a toda hora y&nbsp;estacionamiento para inquilinos">Круглосуточный доступ и&nbsp;своя парковка для&nbsp;арендаторов</span></li>
     <li><svg class="ico" width="28" height="28" aria-hidden="true"><use href="#i-quiet"/></svg><strong data-en="Quiet" data-es="Sin ruido">Тишина</strong><span data-en="Soundproofed rooms in a former radio station building" data-es="Oficinas aisladas del ruido: aquí había estaciones de radio">Шумоизоляция: здесь работали радиостанции</span></li>
   </ul>
-  <!-- Заявка (V и Рома 09.11, как на Exit 168): человек пишет или звонит сам, готовый текст на языке сайта. Логика — site/code/lead.js.
-       На компьютере SMS и звонка нет (V 09.11: с компьютера не позвонить), звонок и так в шапке;
-       WhatsApp там открывает панель #lead-desk: QR-код для телефона, скопировать, WhatsApp здесь, номер -->
   <form class="lead" id="lead" novalidate>
     <label class="fld when"><input name="when" maxlength="120" autocomplete="off" placeholder=" "><span data-en="Best time for a tour (optional)" data-es="¿Cuándo le gustaría venir? (opcional)">Когда удобно посмотреть (необязательно)</span></label>
     <div class="ways">
@@ -634,15 +535,11 @@ h1 em{display:block;font-style:normal;color:var(--coral)}
     </div>
   </form>
 </header></template>
-<template id="hero-realtor"><style>/* Общий вид первых экранов по видам дела (church, lawyer, realtor, salon, therapy, studio, trucking): раскладка и отступы как у now.css, без печати.
-   Экран подключает его строкой @import "parts/base.css"; (сборка вставляет файл, tools/build.py) и ниже меняет только своё: снимок, затемнение, место текста.
-   Снимок на весь экран, фокус кадра --focus, затемнение слева под словами */
-.hero{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;min-height:100vh;min-height:100svh;padding:0 var(--m) clamp(28px,5vh,48px);color:#fff;text-shadow:0 1px 2px rgba(20,8,11,.35),0 2px 20px rgba(20,8,11,.4);overflow:hidden;overflow:clip}
+<template id="hero-realtor"><style>.hero{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;min-height:100vh;min-height:100svh;padding:0 var(--m) clamp(28px,5vh,48px);color:#fff;text-shadow:0 1px 2px rgba(20,8,11,.35),0 2px 20px rgba(20,8,11,.4);overflow:hidden;overflow:clip}
 .hero .photo{position:absolute;z-index:-2;inset:0;animation:settle 2.4s cubic-bezier(.16,1,.3,1) both}
 .hero .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--focus,50% 50%)}
 .hero::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(100deg,rgba(20,8,11,.86) 0%,rgba(20,8,11,.66) 36%,rgba(20,8,11,.3) 58%,rgba(20,8,11,0) 76%)}
 
-/* Шапка: название, что здесь и адрес мелко, как у ConvertMonster. Звонок, WhatsApp, язык и меню справа в углу (site/page.html) */
 .bar{display:flex;align-items:center;gap:16px;height:var(--bar)}
 .logo{font-size:26px;line-height:28px;font-weight:600}
 .tag{padding-left:16px;border-left:1px solid color-mix(in srgb,currentColor 40%,transparent);font:700 11px/14px var(--text);letter-spacing:.16em;text-transform:uppercase}
@@ -651,38 +548,27 @@ h1{margin-top:clamp(32px,14vh,140px);width:max-content;max-width:100%;font-size:
 h1 em{display:block;font-style:normal;color:var(--coral)}
 .sub{margin-top:12px;font-size:21px;line-height:30px;font-weight:600;animation:rise 1s .25s cubic-bezier(.16,1,.3,1) both}
 
-/* Отступы лесенкой: заголовок и подзаголовок вплотную, выгоды и кнопка отбиты одинаково (--step).
-   Три выгоды плотным блоком: коралловый линейный значок (общий набор в site/page.html), крупный заголовок, бледное пояснение.
-   Без <b>: в .cut его забирают полосы ворот (styles.css) */
 .hero{--step:clamp(28px,4.4vh,40px)}
 .perks{display:grid;grid-template-columns:repeat(3,max-content);gap:20px 56px;margin-top:var(--step);padding:0;list-style:none;animation:rise 1s .35s cubic-bezier(.16,1,.3,1) both}
-/* Значок слева от заголовка вместо коралловой черты, как у checklist (V 08.11), пояснение под заголовком.
-   Колонки по ширине содержимого, промежуток между ними одинаковый (V 09.11: равные колонки с длинной «Безопасностью» смотрелись криво) */
 .perks li{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;align-content:start}
 .perks strong{display:block;font:600 clamp(22px,1.8vw,26px)/1.15 var(--head);letter-spacing:-.01em}
 .perks span{grid-column:2;display:block;max-width:15.5em;margin-top:6px;font-size:14px;line-height:20px;font-weight:500;opacity:.78}
 
-/* Заявка под выгодами (V и Рома 09.11, как на Exit 168): необязательное «когда удобно», под ним три кнопки, все видны сразу.
-   Главная — объёмная коралловая «Написать в WhatsApp», рядом SMS и звонок контуром. Логика — site/code/lead.js */
 .lead{width:min(100%,860px);margin-top:var(--step);animation:rise 1s .45s cubic-bezier(.16,1,.3,1) both}
 .when{width:min(100%,420px);margin-bottom:22px}
 .ways{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
-/* Кнопка выпуклая, но спокойная: мягкий свет сверху, тень под ней, при наведении приподнимается, при нажатии вдавливается */
 .book{display:inline-flex;align-items:center;gap:20px;height:64px;padding:0 10px 0 30px;border-radius:999px;background:linear-gradient(180deg,#f58b72,var(--coral) 52%,#e2654b);color:var(--claret);font:700 15px/20px var(--text);letter-spacing:1.4px;text-transform:uppercase;text-shadow:none;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 0 rgba(110,30,20,.2),0 1px 2px rgba(20,8,11,.35),0 12px 28px -10px rgba(20,8,11,.8);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
 .book:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 0 rgba(110,30,20,.2),0 2px 4px rgba(20,8,11,.3),0 18px 36px -12px rgba(20,8,11,.85)}
 .book:active{transform:translateY(1px);box-shadow:inset 0 2px 6px rgba(110,30,20,.35),0 1px 2px rgba(20,8,11,.35)}
 .book i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--claret);color:var(--coral);box-shadow:inset 0 1px 3px rgba(0,0,0,.4);transition:transform .3s var(--ease)}
 .book:hover i{transform:rotate(-8deg) scale(1.06)}
-/* SMS и звонок: тот же размер шрифта, контур вместо заливки, значок коралловой линией (.ico в styles.css) */
 .way{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 22px 0 18px;border:1px solid rgba(255,255,255,.55);border-radius:999px;background:rgba(20,8,11,.18);color:#fff;font:700 14px/20px var(--text);letter-spacing:1.2px;text-transform:uppercase;white-space:nowrap;transition:background .25s,border-color .25s}
 .way:hover{background:rgba(20,8,11,.4);border-color:#fff}
 .way .ico{width:22px;height:22px}
 .num{letter-spacing:.04em;white-space:nowrap}
 .book:focus-visible,.way:focus-visible{outline:2px solid #fff;outline-offset:3px}
-/* Компьютер (мышь): с него не позвонить и не отправить SMS — эти кнопки прячем, звонок и так в шапке */
 @media (hover:hover) and (pointer:fine){.ways>.way{display:none}}
 .note{margin-top:14px;font-size:14px;line-height:20px;font-weight:500;opacity:.78}
-/* Компьютер: панель вместо перехода — QR-код на белом (иначе камера не прочтёт), рядом что с ним делать */
 .desk{display:flex;gap:28px;align-items:center;margin-top:24px;animation:rise .6s cubic-bezier(.16,1,.3,1) both}
 .desk[hidden]{display:none}
 .qr{flex:none;width:176px;padding:10px;border-radius:6px;background:#fff;box-shadow:0 12px 28px -12px rgba(20,8,11,.8)}
@@ -702,7 +588,7 @@ h1 em{display:block;font-style:normal;color:var(--coral)}
 
 
 @media (max-width:899px){
-  h1,.sub,.perks,.lead{animation:none}   /* на телефоне слова сразу на месте, без всплытия */
+  h1,.sub,.perks,.lead{animation:none}
   .logo{font-size:min(22px,5.6vw)}
   .tag{display:none}
   h1{margin-top:16px;font-size:min(40px,9vw)}
@@ -711,20 +597,16 @@ h1 em{display:block;font-style:normal;color:var(--coral)}
   .perks strong{font-size:22px;line-height:26px}
   .lead{margin-top:28px}
   .when{width:100%}
-  .when span{font-size:min(15px,4vw);white-space:nowrap}   /* подпись в одну строку, иначе наезжает на черту */
+  .when span{font-size:min(15px,4vw);white-space:nowrap}
   .ways{flex-direction:column;align-items:stretch;gap:10px}
   .book{justify-content:space-between;padding-left:24px;font-size:14px;letter-spacing:1px}
   .way{justify-content:center}
 }
-/* Узкий телефон: в углу звонок, WhatsApp, язык и меню, название меньше, чтобы не уйти под них */
 @media (max-width:419px){.logo{font-size:18px}}
-/* Риелторы и страховые агенты (?hero=realtor): угловой офис с окнами на две стены (fb-15), слова слева на затемнении, как у lawyer и trucking.
-   Окна и глубина комнаты остаются справа; низ кадра с ковром чуть темнее, чтобы форма читалась */
 .hero{--focus:50% 58%}
 .hero .photo img{filter:contrast(1.06) saturate(1.05)}
 .hero::after{background:linear-gradient(100deg,rgba(20,8,11,.9) 0%,rgba(20,8,11,.78) 40%,rgba(20,8,11,.36) 62%,rgba(20,8,11,.06) 80%),linear-gradient(0deg,rgba(20,8,11,.45),rgba(20,8,11,0) 38%)}</style>
 <header class="hero" id="top" data-tone="claret">
-  <!-- Первый экран только по ссылке ?hero=realtor (реклама Google, V 14.11), устроен как church. Риелторы и страховые агенты. Снимок — настоящий угловой офис с окнами на две стены fb-15 (V 14.11). Текст слева, как у остальных -->
   <div class="photo"><picture><source media="(min-width:900px)" srcset="img/realtor.webp"><img src="img/realtor-900.webp" width="1920" height="1440" fetchpriority="high" alt="Угловой офис: окна с жалюзи на две стены, за окнами деревья" data-en-alt="A corner office with blinds on windows along two walls and trees outside" data-es-alt="Una oficina en esquina con persianas en dos paredes y árboles afuera"></picture></div>
   <div class="bar"><a class="logo" href="#top">Madison</a><span class="tag" data-en="Office space for agents<br>Sacramento, CA" data-es="Oficinas para agentes<br>Sacramento, CA">Офис для&nbsp;агентства<br>Сакраменто</span><span class="tag">5345 Madison Ave</span></div>
   <h1 data-en="A private office for your <br>brokerage or insurance agency <em>from&nbsp;$500 a&nbsp;month</em>" data-es="Una oficina privada para su <br>agencia de bienes raíces o de seguros <em>desde&nbsp;$500 al&nbsp;mes</em>">Свой офис для&nbsp;брокерской <br>или страхового агентства <em>от&nbsp;$500 в&nbsp;месяц</em></h1>
@@ -734,9 +616,6 @@ h1 em{display:block;font-style:normal;color:var(--coral)}
     <li><svg class="ico" width="28" height="28" aria-hidden="true"><use href="#i-safe"/></svg><strong data-en="Security" data-es="Seguridad">Безопасность</strong><span data-en="Clients pull into a fenced, gated lot with cameras" data-es="Sus clientes entran a un estacionamiento cercado, con portón y cámaras">Клиенты приходят на&nbsp;закрытую территорию: забор, ворота, камеры</span></li>
     <li><svg class="ico" width="28" height="28" aria-hidden="true"><use href="#i-pin"/></svg><strong data-en="Business address" data-es="Dirección comercial">Свой адрес</strong><span data-en="5345 Madison Ave on your sign, business cards, and website" data-es="5345 Madison Ave en su letrero, tarjetas de presentación y sitio web">Офис на&nbsp;5345 Madison Ave для&nbsp;вывески, визиток и&nbsp;сайта</span></li>
   </ul>
-  <!-- Заявка (V и Рома 09.11, как на Exit 168): человек пишет или звонит сам, готовый текст на языке сайта. Логика — site/code/lead.js.
-       На компьютере SMS и звонка нет (V 09.11: с компьютера не позвонить), звонок и так в шапке;
-       WhatsApp там открывает панель #lead-desk: QR-код для телефона, скопировать, WhatsApp здесь, номер -->
   <form class="lead" id="lead" novalidate>
     <label class="fld when"><input name="when" maxlength="120" autocomplete="off" placeholder=" "><span data-en="Best time for a tour (optional)" data-es="¿Cuándo le gustaría venir? (opcional)">Когда удобно посмотреть (необязательно)</span></label>
     <div class="ways">
@@ -756,15 +635,11 @@ h1 em{display:block;font-style:normal;color:var(--coral)}
     </div>
   </form>
 </header></template>
-<template id="hero-salon"><style>/* Общий вид первых экранов по видам дела (church, lawyer, realtor, salon, therapy, studio, trucking): раскладка и отступы как у now.css, без печати.
-   Экран подключает его строкой @import "parts/base.css"; (сборка вставляет файл, tools/build.py) и ниже меняет только своё: снимок, затемнение, место текста.
-   Снимок на весь экран, фокус кадра --focus, затемнение слева под словами */
-.hero{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;min-height:100vh;min-height:100svh;padding:0 var(--m) clamp(28px,5vh,48px);color:#fff;text-shadow:0 1px 2px rgba(20,8,11,.35),0 2px 20px rgba(20,8,11,.4);overflow:hidden;overflow:clip}
+<template id="hero-salon"><style>.hero{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;min-height:100vh;min-height:100svh;padding:0 var(--m) clamp(28px,5vh,48px);color:#fff;text-shadow:0 1px 2px rgba(20,8,11,.35),0 2px 20px rgba(20,8,11,.4);overflow:hidden;overflow:clip}
 .hero .photo{position:absolute;z-index:-2;inset:0;animation:settle 2.4s cubic-bezier(.16,1,.3,1) both}
 .hero .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--focus,50% 50%)}
 .hero::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(100deg,rgba(20,8,11,.86) 0%,rgba(20,8,11,.66) 36%,rgba(20,8,11,.3) 58%,rgba(20,8,11,0) 76%)}
 
-/* Шапка: название, что здесь и адрес мелко, как у ConvertMonster. Звонок, WhatsApp, язык и меню справа в углу (site/page.html) */
 .bar{display:flex;align-items:center;gap:16px;height:var(--bar)}
 .logo{font-size:26px;line-height:28px;font-weight:600}
 .tag{padding-left:16px;border-left:1px solid color-mix(in srgb,currentColor 40%,transparent);font:700 11px/14px var(--text);letter-spacing:.16em;text-transform:uppercase}
@@ -773,38 +648,27 @@ h1{margin-top:clamp(32px,14vh,140px);width:max-content;max-width:100%;font-size:
 h1 em{display:block;font-style:normal;color:var(--coral)}
 .sub{margin-top:12px;font-size:21px;line-height:30px;font-weight:600;animation:rise 1s .25s cubic-bezier(.16,1,.3,1) both}
 
-/* Отступы лесенкой: заголовок и подзаголовок вплотную, выгоды и кнопка отбиты одинаково (--step).
-   Три выгоды плотным блоком: коралловый линейный значок (общий набор в site/page.html), крупный заголовок, бледное пояснение.
-   Без <b>: в .cut его забирают полосы ворот (styles.css) */
 .hero{--step:clamp(28px,4.4vh,40px)}
 .perks{display:grid;grid-template-columns:repeat(3,max-content);gap:20px 56px;margin-top:var(--step);padding:0;list-style:none;animation:rise 1s .35s cubic-bezier(.16,1,.3,1) both}
-/* Значок слева от заголовка вместо коралловой черты, как у checklist (V 08.11), пояснение под заголовком.
-   Колонки по ширине содержимого, промежуток между ними одинаковый (V 09.11: равные колонки с длинной «Безопасностью» смотрелись криво) */
 .perks li{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;align-content:start}
 .perks strong{display:block;font:600 clamp(22px,1.8vw,26px)/1.15 var(--head);letter-spacing:-.01em}
 .perks span{grid-column:2;display:block;max-width:15.5em;margin-top:6px;font-size:14px;line-height:20px;font-weight:500;opacity:.78}
 
-/* Заявка под выгодами (V и Рома 09.11, как на Exit 168): необязательное «когда удобно», под ним три кнопки, все видны сразу.
-   Главная — объёмная коралловая «Написать в WhatsApp», рядом SMS и звонок контуром. Логика — site/code/lead.js */
 .lead{width:min(100%,860px);margin-top:var(--step);animation:rise 1s .45s cubic-bezier(.16,1,.3,1) both}
 .when{width:min(100%,420px);margin-bottom:22px}
 .ways{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
-/* Кнопка выпуклая, но спокойная: мягкий свет сверху, тень под ней, при наведении приподнимается, при нажатии вдавливается */
 .book{display:inline-flex;align-items:center;gap:20px;height:64px;padding:0 10px 0 30px;border-radius:999px;background:linear-gradient(180deg,#f58b72,var(--coral) 52%,#e2654b);color:var(--claret);font:700 15px/20px var(--text);letter-spacing:1.4px;text-transform:uppercase;text-shadow:none;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 0 rgba(110,30,20,.2),0 1px 2px rgba(20,8,11,.35),0 12px 28px -10px rgba(20,8,11,.8);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
 .book:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 0 rgba(110,30,20,.2),0 2px 4px rgba(20,8,11,.3),0 18px 36px -12px rgba(20,8,11,.85)}
 .book:active{transform:translateY(1px);box-shadow:inset 0 2px 6px rgba(110,30,20,.35),0 1px 2px rgba(20,8,11,.35)}
 .book i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--claret);color:var(--coral);box-shadow:inset 0 1px 3px rgba(0,0,0,.4);transition:transform .3s var(--ease)}
 .book:hover i{transform:rotate(-8deg) scale(1.06)}
-/* SMS и звонок: тот же размер шрифта, контур вместо заливки, значок коралловой линией (.ico в styles.css) */
 .way{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 22px 0 18px;border:1px solid rgba(255,255,255,.55);border-radius:999px;background:rgba(20,8,11,.18);color:#fff;font:700 14px/20px var(--text);letter-spacing:1.2px;text-transform:uppercase;white-space:nowrap;transition:background .25s,border-color .25s}
 .way:hover{background:rgba(20,8,11,.4);border-color:#fff}
 .way .ico{width:22px;height:22px}
 .num{letter-spacing:.04em;white-space:nowrap}
 .book:focus-visible,.way:focus-visible{outline:2px solid #fff;outline-offset:3px}
-/* Компьютер (мышь): с него не позвонить и не отправить SMS — эти кнопки прячем, звонок и так в шапке */
 @media (hover:hover) and (pointer:fine){.ways>.way{display:none}}
 .note{margin-top:14px;font-size:14px;line-height:20px;font-weight:500;opacity:.78}
-/* Компьютер: панель вместо перехода — QR-код на белом (иначе камера не прочтёт), рядом что с ним делать */
 .desk{display:flex;gap:28px;align-items:center;margin-top:24px;animation:rise .6s cubic-bezier(.16,1,.3,1) both}
 .desk[hidden]{display:none}
 .qr{flex:none;width:176px;padding:10px;border-radius:6px;background:#fff;box-shadow:0 12px 28px -12px rgba(20,8,11,.8)}
@@ -824,7 +688,7 @@ h1 em{display:block;font-style:normal;color:var(--coral)}
 
 
 @media (max-width:899px){
-  h1,.sub,.perks,.lead{animation:none}   /* на телефоне слова сразу на месте, без всплытия */
+  h1,.sub,.perks,.lead{animation:none}
   .logo{font-size:min(22px,5.6vw)}
   .tag{display:none}
   h1{margin-top:16px;font-size:min(40px,9vw)}
@@ -833,15 +697,12 @@ h1 em{display:block;font-style:normal;color:var(--coral)}
   .perks strong{font-size:22px;line-height:26px}
   .lead{margin-top:28px}
   .when{width:100%}
-  .when span{font-size:min(15px,4vw);white-space:nowrap}   /* подпись в одну строку, иначе наезжает на черту */
+  .when span{font-size:min(15px,4vw);white-space:nowrap}
   .ways{flex-direction:column;align-items:stretch;gap:10px}
   .book{justify-content:space-between;padding-left:24px;font-size:14px;letter-spacing:1px}
   .way{justify-content:center}
 }
-/* Узкий телефон: в углу звонок, WhatsApp, язык и меню, название меньше, чтобы не уйти под них */
 @media (max-width:419px){.logo{font-size:18px}}
-/* Салон красоты (?hero=salon): светлая комната с окнами, единственный светлый экран: слева кремовая дымка, текст винный без тени.
-   Коралл на креме темнее обычного, иначе цена не читается */
 .hero{--focus:50% 62%;--coral-ink:#c24a32;color:var(--claret);text-shadow:none}
 .hero h1 em{color:var(--coral-ink)}
 .hero .ico{stroke:var(--coral-ink);filter:none}
@@ -854,7 +715,6 @@ h1 em{display:block;font-style:normal;color:var(--coral)}
 .hero::after{background:linear-gradient(100deg,rgba(243,239,230,.95) 0%,rgba(243,239,230,.84) 36%,rgba(243,239,230,.4) 58%,rgba(243,239,230,0) 76%)}
 @media (max-width:899px){.hero::after{background:linear-gradient(180deg,rgba(243,239,230,.78),rgba(243,239,230,.9) 40%,rgba(243,239,230,.95))}}</style>
 <header class="hero" id="top" data-tone="blush">
-  <!-- Первый экран только по ссылке ?hero=salon (реклама Google, V 14.11), устроен как church. Салон красоты. Снимок — настоящая светлая комната с окнами fb-08. Светлый экран: тёмный текст на кремовом затемнении. Про воду и вытяжку не пишем -->
   <div class="photo"><picture><source media="(min-width:900px)" srcset="img/salon.webp"><img src="img/salon-900.webp" width="1920" height="1440" fetchpriority="high" alt="Длинная светлая комната, окна с жалюзи на две стены" data-en-alt="A long, bright room with blinds on windows along two walls" data-es-alt="Una sala larga y clara con persianas en las ventanas de dos paredes"></picture></div>
   <div class="bar"><a class="logo" href="#top">Madison</a><span class="tag" data-en="Beauty suites for rent<br>Sacramento, CA" data-es="Suites de belleza en renta<br>Sacramento, CA">Кабинет для&nbsp;мастера<br>Сакраменто</span><span class="tag">5345 Madison Ave</span></div>
   <h1 data-en="Your own suite, <br>not a&nbsp;rented chair <em>from&nbsp;$500 a&nbsp;month</em>" data-es="Su propia suite, <br>no una silla rentada <em>desde&nbsp;$500 al&nbsp;mes</em>">Свой кабинет вместо <br>кресла в&nbsp;чужом салоне <em>от&nbsp;$500 в&nbsp;месяц</em></h1>
@@ -864,9 +724,6 @@ h1 em{display:block;font-style:normal;color:var(--coral)}
     <li><svg class="ico" width="28" height="28" aria-hidden="true"><use href="#i-safe"/></svg><strong data-en="Security" data-es="Seguridad">Безопасность</strong><span data-en="Clients feel safe coming in after dark: fence, gate, and cameras" data-es="Sus clientes llegan tranquilos de noche: cerca, portón y cámaras">Вечером клиентам спокойно: забор, ворота и&nbsp;камеры</span></li>
     <li><svg class="ico" width="28" height="28" aria-hidden="true"><use href="#i-flat"/></svg><strong data-en="No commission" data-es="Sin comisión">Без процента</strong><span data-en="Flat rent. Nobody takes a cut of what you make" data-es="Renta fija. Nadie se queda con un porcentaje de lo que gana">Платите аренду, а&nbsp;не&nbsp;долю с&nbsp;каждого клиента</span></li>
   </ul>
-  <!-- Заявка (V и Рома 09.11, как на Exit 168): человек пишет или звонит сам, готовый текст на языке сайта. Логика — site/code/lead.js.
-       На компьютере SMS и звонка нет (V 09.11: с компьютера не позвонить), звонок и так в шапке;
-       WhatsApp там открывает панель #lead-desk: QR-код для телефона, скопировать, WhatsApp здесь, номер -->
   <form class="lead" id="lead" novalidate>
     <label class="fld when"><input name="when" maxlength="120" autocomplete="off" placeholder=" "><span data-en="Best time for a tour (optional)" data-es="¿Cuándo le gustaría venir? (opcional)">Когда удобно посмотреть (необязательно)</span></label>
     <div class="ways">
@@ -886,15 +743,11 @@ h1 em{display:block;font-style:normal;color:var(--coral)}
     </div>
   </form>
 </header></template>
-<template id="hero-studio"><style>/* Общий вид первых экранов по видам дела (church, lawyer, realtor, salon, therapy, studio, trucking): раскладка и отступы как у now.css, без печати.
-   Экран подключает его строкой @import "parts/base.css"; (сборка вставляет файл, tools/build.py) и ниже меняет только своё: снимок, затемнение, место текста.
-   Снимок на весь экран, фокус кадра --focus, затемнение слева под словами */
-.hero{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;min-height:100vh;min-height:100svh;padding:0 var(--m) clamp(28px,5vh,48px);color:#fff;text-shadow:0 1px 2px rgba(20,8,11,.35),0 2px 20px rgba(20,8,11,.4);overflow:hidden;overflow:clip}
+<template id="hero-studio"><style>.hero{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;min-height:100vh;min-height:100svh;padding:0 var(--m) clamp(28px,5vh,48px);color:#fff;text-shadow:0 1px 2px rgba(20,8,11,.35),0 2px 20px rgba(20,8,11,.4);overflow:hidden;overflow:clip}
 .hero .photo{position:absolute;z-index:-2;inset:0;animation:settle 2.4s cubic-bezier(.16,1,.3,1) both}
 .hero .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--focus,50% 50%)}
 .hero::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(100deg,rgba(20,8,11,.86) 0%,rgba(20,8,11,.66) 36%,rgba(20,8,11,.3) 58%,rgba(20,8,11,0) 76%)}
 
-/* Шапка: название, что здесь и адрес мелко, как у ConvertMonster. Звонок, WhatsApp, язык и меню справа в углу (site/page.html) */
 .bar{display:flex;align-items:center;gap:16px;height:var(--bar)}
 .logo{font-size:26px;line-height:28px;font-weight:600}
 .tag{padding-left:16px;border-left:1px solid color-mix(in srgb,currentColor 40%,transparent);font:700 11px/14px var(--text);letter-spacing:.16em;text-transform:uppercase}
@@ -903,38 +756,27 @@ h1{margin-top:clamp(32px,14vh,140px);width:max-content;max-width:100%;font-size:
 h1 em{display:block;font-style:normal;color:var(--coral)}
 .sub{margin-top:12px;font-size:21px;line-height:30px;font-weight:600;animation:rise 1s .25s cubic-bezier(.16,1,.3,1) both}
 
-/* Отступы лесенкой: заголовок и подзаголовок вплотную, выгоды и кнопка отбиты одинаково (--step).
-   Три выгоды плотным блоком: коралловый линейный значок (общий набор в site/page.html), крупный заголовок, бледное пояснение.
-   Без <b>: в .cut его забирают полосы ворот (styles.css) */
 .hero{--step:clamp(28px,4.4vh,40px)}
 .perks{display:grid;grid-template-columns:repeat(3,max-content);gap:20px 56px;margin-top:var(--step);padding:0;list-style:none;animation:rise 1s .35s cubic-bezier(.16,1,.3,1) both}
-/* Значок слева от заголовка вместо коралловой черты, как у checklist (V 08.11), пояснение под заголовком.
-   Колонки по ширине содержимого, промежуток между ними одинаковый (V 09.11: равные колонки с длинной «Безопасностью» смотрелись криво) */
 .perks li{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;align-content:start}
 .perks strong{display:block;font:600 clamp(22px,1.8vw,26px)/1.15 var(--head);letter-spacing:-.01em}
 .perks span{grid-column:2;display:block;max-width:15.5em;margin-top:6px;font-size:14px;line-height:20px;font-weight:500;opacity:.78}
 
-/* Заявка под выгодами (V и Рома 09.11, как на Exit 168): необязательное «когда удобно», под ним три кнопки, все видны сразу.
-   Главная — объёмная коралловая «Написать в WhatsApp», рядом SMS и звонок контуром. Логика — site/code/lead.js */
 .lead{width:min(100%,860px);margin-top:var(--step);animation:rise 1s .45s cubic-bezier(.16,1,.3,1) both}
 .when{width:min(100%,420px);margin-bottom:22px}
 .ways{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
-/* Кнопка выпуклая, но спокойная: мягкий свет сверху, тень под ней, при наведении приподнимается, при нажатии вдавливается */
 .book{display:inline-flex;align-items:center;gap:20px;height:64px;padding:0 10px 0 30px;border-radius:999px;background:linear-gradient(180deg,#f58b72,var(--coral) 52%,#e2654b);color:var(--claret);font:700 15px/20px var(--text);letter-spacing:1.4px;text-transform:uppercase;text-shadow:none;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 0 rgba(110,30,20,.2),0 1px 2px rgba(20,8,11,.35),0 12px 28px -10px rgba(20,8,11,.8);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
 .book:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 0 rgba(110,30,20,.2),0 2px 4px rgba(20,8,11,.3),0 18px 36px -12px rgba(20,8,11,.85)}
 .book:active{transform:translateY(1px);box-shadow:inset 0 2px 6px rgba(110,30,20,.35),0 1px 2px rgba(20,8,11,.35)}
 .book i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--claret);color:var(--coral);box-shadow:inset 0 1px 3px rgba(0,0,0,.4);transition:transform .3s var(--ease)}
 .book:hover i{transform:rotate(-8deg) scale(1.06)}
-/* SMS и звонок: тот же размер шрифта, контур вместо заливки, значок коралловой линией (.ico в styles.css) */
 .way{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 22px 0 18px;border:1px solid rgba(255,255,255,.55);border-radius:999px;background:rgba(20,8,11,.18);color:#fff;font:700 14px/20px var(--text);letter-spacing:1.2px;text-transform:uppercase;white-space:nowrap;transition:background .25s,border-color .25s}
 .way:hover{background:rgba(20,8,11,.4);border-color:#fff}
 .way .ico{width:22px;height:22px}
 .num{letter-spacing:.04em;white-space:nowrap}
 .book:focus-visible,.way:focus-visible{outline:2px solid #fff;outline-offset:3px}
-/* Компьютер (мышь): с него не позвонить и не отправить SMS — эти кнопки прячем, звонок и так в шапке */
 @media (hover:hover) and (pointer:fine){.ways>.way{display:none}}
 .note{margin-top:14px;font-size:14px;line-height:20px;font-weight:500;opacity:.78}
-/* Компьютер: панель вместо перехода — QR-код на белом (иначе камера не прочтёт), рядом что с ним делать */
 .desk{display:flex;gap:28px;align-items:center;margin-top:24px;animation:rise .6s cubic-bezier(.16,1,.3,1) both}
 .desk[hidden]{display:none}
 .qr{flex:none;width:176px;padding:10px;border-radius:6px;background:#fff;box-shadow:0 12px 28px -12px rgba(20,8,11,.8)}
@@ -954,7 +796,7 @@ h1 em{display:block;font-style:normal;color:var(--coral)}
 
 
 @media (max-width:899px){
-  h1,.sub,.perks,.lead{animation:none}   /* на телефоне слова сразу на месте, без всплытия */
+  h1,.sub,.perks,.lead{animation:none}
   .logo{font-size:min(22px,5.6vw)}
   .tag{display:none}
   h1{margin-top:16px;font-size:min(40px,9vw)}
@@ -963,15 +805,12 @@ h1 em{display:block;font-style:normal;color:var(--coral)}
   .perks strong{font-size:22px;line-height:26px}
   .lead{margin-top:28px}
   .when{width:100%}
-  .when span{font-size:min(15px,4vw);white-space:nowrap}   /* подпись в одну строку, иначе наезжает на черту */
+  .when span{font-size:min(15px,4vw);white-space:nowrap}
   .ways{flex-direction:column;align-items:stretch;gap:10px}
   .book{justify-content:space-between;padding-left:24px;font-size:14px;letter-spacing:1px}
   .way{justify-content:center}
 }
-/* Узкий телефон: в углу звонок, WhatsApp, язык и меню, название меньше, чтобы не уйти под них */
 @media (max-width:419px){.logo{font-size:18px}}
-/* Видео, подкасты и запись (?hero=studio): комната с зелёной подсветкой. Акцент экрана зелёный, как свет на снимке, вместо коралла:
-   цена светится, значки и кнопка того же цвета. Затемнение зелёно-чёрное */
 .hero{--focus:62% 55%;--glow:#8ef0a8;--deep:#06180d}
 .hero::after{background:linear-gradient(100deg,rgba(4,14,8,.9) 0%,rgba(4,14,8,.72) 38%,rgba(4,14,8,.25) 62%,rgba(4,14,8,0) 80%)}
 .hero h1 em{color:var(--glow);text-shadow:0 0 22px rgba(90,255,140,.45),0 2px 6px rgba(0,0,0,.5)}
@@ -980,7 +819,6 @@ h1 em{display:block;font-style:normal;color:var(--coral)}
 .hero .book i{background:var(--deep);color:var(--glow)}
 .hero .fld input{caret-color:var(--glow)}</style>
 <header class="hero" id="top" data-tone="claret">
-  <!-- Первый экран только по ссылке ?hero=studio (реклама Google, V 14.11), устроен как church. Видео, подкасты и запись. Снимок — настоящая комната с зелёной подсветкой cl-08; работает ли свет, не знаем, оборудование не обещаем. Акцент экрана зелёный, как свет на снимке -->
   <div class="photo"><picture><source media="(min-width:900px)" srcset="img/studio.webp"><img src="img/studio-900.webp" width="1920" height="1440" fetchpriority="high" alt="Тёмная комната, стена подсвечена зелёным светом" data-en-alt="A dark room with a wall lit in green" data-es-alt="Una sala oscura con una pared iluminada de verde"></picture></div>
   <div class="bar"><a class="logo" href="#top">Madison</a><span class="tag" data-en="Studio space for rent<br>Sacramento, CA" data-es="Espacio para estudio<br>Sacramento, CA">Комната под&nbsp;студию<br>Сакраменто</span><span class="tag">5345 Madison Ave</span></div>
   <h1 data-en="Studio space in a&nbsp;former <br>radio station building <em>from&nbsp;$500 a&nbsp;month</em>" data-es="Espacio para estudio en un <br>edificio que fue de radio <em>desde&nbsp;$500 al&nbsp;mes</em>">Комната под студию <br>в&nbsp;здании бывшего радио <em>от&nbsp;$500 в&nbsp;месяц</em></h1>
@@ -990,9 +828,6 @@ h1 em{display:block;font-style:normal;color:var(--coral)}
     <li><svg class="ico" width="28" height="28" aria-hidden="true"><use href="#i-loud"/></svg><strong data-en="Noise is OK" data-es="Se permite el ruido">Можно громко</strong><span data-en="The building is fine even for drum practice" data-es="El edificio sirve hasta para practicar batería">Здание подходит даже для&nbsp;репетиций на&nbsp;барабанах</span></li>
     <li><svg class="ico" width="28" height="28" aria-hidden="true"><use href="#i-hours"/></svg><strong data-en="24/7" data-es="24/7">24/7</strong><span data-en="Record late at night if that's when you work: 24/7 access" data-es="Grabe de noche si así le acomoda: acceso las 24 horas">Пишете ночью, если так удобнее: доступ круглосуточный</span></li>
   </ul>
-  <!-- Заявка (V и Рома 09.11, как на Exit 168): человек пишет или звонит сам, готовый текст на языке сайта. Логика — site/code/lead.js.
-       На компьютере SMS и звонка нет (V 09.11: с компьютера не позвонить), звонок и так в шапке;
-       WhatsApp там открывает панель #lead-desk: QR-код для телефона, скопировать, WhatsApp здесь, номер -->
   <form class="lead" id="lead" novalidate>
     <label class="fld when"><input name="when" maxlength="120" autocomplete="off" placeholder=" "><span data-en="Best time for a tour (optional)" data-es="¿Cuándo le gustaría venir? (opcional)">Когда удобно посмотреть (необязательно)</span></label>
     <div class="ways">
@@ -1012,15 +847,11 @@ h1 em{display:block;font-style:normal;color:var(--coral)}
     </div>
   </form>
 </header></template>
-<template id="hero-therapy"><style>/* Общий вид первых экранов по видам дела (church, lawyer, realtor, salon, therapy, studio, trucking): раскладка и отступы как у now.css, без печати.
-   Экран подключает его строкой @import "parts/base.css"; (сборка вставляет файл, tools/build.py) и ниже меняет только своё: снимок, затемнение, место текста.
-   Снимок на весь экран, фокус кадра --focus, затемнение слева под словами */
-.hero{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;min-height:100vh;min-height:100svh;padding:0 var(--m) clamp(28px,5vh,48px);color:#fff;text-shadow:0 1px 2px rgba(20,8,11,.35),0 2px 20px rgba(20,8,11,.4);overflow:hidden;overflow:clip}
+<template id="hero-therapy"><style>.hero{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;min-height:100vh;min-height:100svh;padding:0 var(--m) clamp(28px,5vh,48px);color:#fff;text-shadow:0 1px 2px rgba(20,8,11,.35),0 2px 20px rgba(20,8,11,.4);overflow:hidden;overflow:clip}
 .hero .photo{position:absolute;z-index:-2;inset:0;animation:settle 2.4s cubic-bezier(.16,1,.3,1) both}
 .hero .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--focus,50% 50%)}
 .hero::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(100deg,rgba(20,8,11,.86) 0%,rgba(20,8,11,.66) 36%,rgba(20,8,11,.3) 58%,rgba(20,8,11,0) 76%)}
 
-/* Шапка: название, что здесь и адрес мелко, как у ConvertMonster. Звонок, WhatsApp, язык и меню справа в углу (site/page.html) */
 .bar{display:flex;align-items:center;gap:16px;height:var(--bar)}
 .logo{font-size:26px;line-height:28px;font-weight:600}
 .tag{padding-left:16px;border-left:1px solid color-mix(in srgb,currentColor 40%,transparent);font:700 11px/14px var(--text);letter-spacing:.16em;text-transform:uppercase}
@@ -1029,38 +860,27 @@ h1{margin-top:clamp(32px,14vh,140px);width:max-content;max-width:100%;font-size:
 h1 em{display:block;font-style:normal;color:var(--coral)}
 .sub{margin-top:12px;font-size:21px;line-height:30px;font-weight:600;animation:rise 1s .25s cubic-bezier(.16,1,.3,1) both}
 
-/* Отступы лесенкой: заголовок и подзаголовок вплотную, выгоды и кнопка отбиты одинаково (--step).
-   Три выгоды плотным блоком: коралловый линейный значок (общий набор в site/page.html), крупный заголовок, бледное пояснение.
-   Без <b>: в .cut его забирают полосы ворот (styles.css) */
 .hero{--step:clamp(28px,4.4vh,40px)}
 .perks{display:grid;grid-template-columns:repeat(3,max-content);gap:20px 56px;margin-top:var(--step);padding:0;list-style:none;animation:rise 1s .35s cubic-bezier(.16,1,.3,1) both}
-/* Значок слева от заголовка вместо коралловой черты, как у checklist (V 08.11), пояснение под заголовком.
-   Колонки по ширине содержимого, промежуток между ними одинаковый (V 09.11: равные колонки с длинной «Безопасностью» смотрелись криво) */
 .perks li{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;align-content:start}
 .perks strong{display:block;font:600 clamp(22px,1.8vw,26px)/1.15 var(--head);letter-spacing:-.01em}
 .perks span{grid-column:2;display:block;max-width:15.5em;margin-top:6px;font-size:14px;line-height:20px;font-weight:500;opacity:.78}
 
-/* Заявка под выгодами (V и Рома 09.11, как на Exit 168): необязательное «когда удобно», под ним три кнопки, все видны сразу.
-   Главная — объёмная коралловая «Написать в WhatsApp», рядом SMS и звонок контуром. Логика — site/code/lead.js */
 .lead{width:min(100%,860px);margin-top:var(--step);animation:rise 1s .45s cubic-bezier(.16,1,.3,1) both}
 .when{width:min(100%,420px);margin-bottom:22px}
 .ways{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
-/* Кнопка выпуклая, но спокойная: мягкий свет сверху, тень под ней, при наведении приподнимается, при нажатии вдавливается */
 .book{display:inline-flex;align-items:center;gap:20px;height:64px;padding:0 10px 0 30px;border-radius:999px;background:linear-gradient(180deg,#f58b72,var(--coral) 52%,#e2654b);color:var(--claret);font:700 15px/20px var(--text);letter-spacing:1.4px;text-transform:uppercase;text-shadow:none;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 0 rgba(110,30,20,.2),0 1px 2px rgba(20,8,11,.35),0 12px 28px -10px rgba(20,8,11,.8);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
 .book:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 0 rgba(110,30,20,.2),0 2px 4px rgba(20,8,11,.3),0 18px 36px -12px rgba(20,8,11,.85)}
 .book:active{transform:translateY(1px);box-shadow:inset 0 2px 6px rgba(110,30,20,.35),0 1px 2px rgba(20,8,11,.35)}
 .book i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--claret);color:var(--coral);box-shadow:inset 0 1px 3px rgba(0,0,0,.4);transition:transform .3s var(--ease)}
 .book:hover i{transform:rotate(-8deg) scale(1.06)}
-/* SMS и звонок: тот же размер шрифта, контур вместо заливки, значок коралловой линией (.ico в styles.css) */
 .way{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 22px 0 18px;border:1px solid rgba(255,255,255,.55);border-radius:999px;background:rgba(20,8,11,.18);color:#fff;font:700 14px/20px var(--text);letter-spacing:1.2px;text-transform:uppercase;white-space:nowrap;transition:background .25s,border-color .25s}
 .way:hover{background:rgba(20,8,11,.4);border-color:#fff}
 .way .ico{width:22px;height:22px}
 .num{letter-spacing:.04em;white-space:nowrap}
 .book:focus-visible,.way:focus-visible{outline:2px solid #fff;outline-offset:3px}
-/* Компьютер (мышь): с него не позвонить и не отправить SMS — эти кнопки прячем, звонок и так в шапке */
 @media (hover:hover) and (pointer:fine){.ways>.way{display:none}}
 .note{margin-top:14px;font-size:14px;line-height:20px;font-weight:500;opacity:.78}
-/* Компьютер: панель вместо перехода — QR-код на белом (иначе камера не прочтёт), рядом что с ним делать */
 .desk{display:flex;gap:28px;align-items:center;margin-top:24px;animation:rise .6s cubic-bezier(.16,1,.3,1) both}
 .desk[hidden]{display:none}
 .qr{flex:none;width:176px;padding:10px;border-radius:6px;background:#fff;box-shadow:0 12px 28px -12px rgba(20,8,11,.8)}
@@ -1080,7 +900,7 @@ h1 em{display:block;font-style:normal;color:var(--coral)}
 
 
 @media (max-width:899px){
-  h1,.sub,.perks,.lead{animation:none}   /* на телефоне слова сразу на месте, без всплытия */
+  h1,.sub,.perks,.lead{animation:none}
   .logo{font-size:min(22px,5.6vw)}
   .tag{display:none}
   h1{margin-top:16px;font-size:min(40px,9vw)}
@@ -1089,15 +909,12 @@ h1 em{display:block;font-style:normal;color:var(--coral)}
   .perks strong{font-size:22px;line-height:26px}
   .lead{margin-top:28px}
   .when{width:100%}
-  .when span{font-size:min(15px,4vw);white-space:nowrap}   /* подпись в одну строку, иначе наезжает на черту */
+  .when span{font-size:min(15px,4vw);white-space:nowrap}
   .ways{flex-direction:column;align-items:stretch;gap:10px}
   .book{justify-content:space-between;padding-left:24px;font-size:14px;letter-spacing:1px}
   .way{justify-content:center}
 }
-/* Узкий телефон: в углу звонок, WhatsApp, язык и меню, название меньше, чтобы не уйти под них */
 @media (max-width:419px){.logo{font-size:18px}}
-/* Психологи и массажисты (?hero=therapy): спокойный экран. Окна с матовым низом видны сверху, слова собраны внизу по центру
-   на затемнении снизу вверх; шапка остаётся наверху */
 .hero{--focus:50% 34%;align-items:center;text-align:center}
 .hero .bar{align-self:stretch;margin-bottom:auto}
 .hero h1{margin-top:48px}
@@ -1110,10 +927,9 @@ h1 em{display:block;font-style:normal;color:var(--coral)}
   .hero{align-items:flex-start;text-align:left}
   .hero .bar{margin-bottom:0}
   .hero h1{margin-top:16px}
-  .hero .lead{display:block;justify-items:normal}   /* в блоке Chrome тоже центрирует по justify-items, кнопка сжималась */
+  .hero .lead{display:block;justify-items:normal}
 }</style>
 <header class="hero" id="top" data-tone="claret">
-  <!-- Первый экран только по ссылке ?hero=therapy (реклама Google, V 14.11), устроен как church. Психологи и массажисты. Снимок — настоящий угловой кабинет с матовым низом окон cl-01. Слова внизу по центру, окна видны сверху -->
   <div class="photo"><picture><source media="(min-width:900px)" srcset="img/therapy.webp"><img src="img/therapy-900.webp" width="1920" height="1440" fetchpriority="high" alt="Угловой кабинет, окна в чёрных рамах с матовым низом" data-en-alt="A corner office with black-framed windows, frosted on the lower half" data-es-alt="Una oficina en esquina con ventanas de marco negro, esmeriladas abajo"></picture></div>
   <div class="bar"><a class="logo" href="#top">Madison</a><span class="tag" data-en="Therapy office space<br>Sacramento, CA" data-es="Consultorios en renta<br>Sacramento, CA">Кабинет для&nbsp;приёма<br>Сакраменто</span><span class="tag">5345 Madison Ave</span></div>
   <h1 data-en="A private office for your <br>practice in a&nbsp;gated building <em>from&nbsp;$500 a&nbsp;month</em>" data-es="Un consultorio privado <br>en un edificio cercado <em>desde&nbsp;$500 al&nbsp;mes</em>">Свой кабинет для&nbsp;приёма <br>в&nbsp;здании за&nbsp;забором <em>от&nbsp;$500 в&nbsp;месяц</em></h1>
@@ -1123,9 +939,6 @@ h1 em{display:block;font-style:normal;color:var(--coral)}
     <li><svg class="ico" width="28" height="28" aria-hidden="true"><use href="#i-hours"/></svg><strong data-en="Evening sessions" data-es="Citas por la noche">Вечером тоже</strong><span data-en="24/7 access, so you can see clients after their workday" data-es="Acceso las 24 horas para atender a sus clientes después de su trabajo">Доступ круглосуточный: принимаете клиентов после их работы</span></li>
     <li><svg class="ico" width="28" height="28" aria-hidden="true"><use href="#i-quiet"/></svg><strong data-en="Quiet" data-es="Sin ruido">Тишина</strong><span data-en="It's a former radio station building. Hear for yourself on a tour" data-es="Antes aquí había estaciones de radio. Compruebe el silencio cuando venga">Здесь работали радиостанции. Тишину проверите на&nbsp;просмотре</span></li>
   </ul>
-  <!-- Заявка (V и Рома 09.11, как на Exit 168): человек пишет или звонит сам, готовый текст на языке сайта. Логика — site/code/lead.js.
-       На компьютере SMS и звонка нет (V 09.11: с компьютера не позвонить), звонок и так в шапке;
-       WhatsApp там открывает панель #lead-desk: QR-код для телефона, скопировать, WhatsApp здесь, номер -->
   <form class="lead" id="lead" novalidate>
     <label class="fld when"><input name="when" maxlength="120" autocomplete="off" placeholder=" "><span data-en="Best time for a tour (optional)" data-es="¿Cuándo le gustaría venir? (opcional)">Когда удобно посмотреть (необязательно)</span></label>
     <div class="ways">
@@ -1145,15 +958,11 @@ h1 em{display:block;font-style:normal;color:var(--coral)}
     </div>
   </form>
 </header></template>
-<template id="hero-trucking"><style>/* Общий вид первых экранов по видам дела (church, lawyer, realtor, salon, therapy, studio, trucking): раскладка и отступы как у now.css, без печати.
-   Экран подключает его строкой @import "parts/base.css"; (сборка вставляет файл, tools/build.py) и ниже меняет только своё: снимок, затемнение, место текста.
-   Снимок на весь экран, фокус кадра --focus, затемнение слева под словами */
-.hero{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;min-height:100vh;min-height:100svh;padding:0 var(--m) clamp(28px,5vh,48px);color:#fff;text-shadow:0 1px 2px rgba(20,8,11,.35),0 2px 20px rgba(20,8,11,.4);overflow:hidden;overflow:clip}
+<template id="hero-trucking"><style>.hero{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;min-height:100vh;min-height:100svh;padding:0 var(--m) clamp(28px,5vh,48px);color:#fff;text-shadow:0 1px 2px rgba(20,8,11,.35),0 2px 20px rgba(20,8,11,.4);overflow:hidden;overflow:clip}
 .hero .photo{position:absolute;z-index:-2;inset:0;animation:settle 2.4s cubic-bezier(.16,1,.3,1) both}
 .hero .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--focus,50% 50%)}
 .hero::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(100deg,rgba(20,8,11,.86) 0%,rgba(20,8,11,.66) 36%,rgba(20,8,11,.3) 58%,rgba(20,8,11,0) 76%)}
 
-/* Шапка: название, что здесь и адрес мелко, как у ConvertMonster. Звонок, WhatsApp, язык и меню справа в углу (site/page.html) */
 .bar{display:flex;align-items:center;gap:16px;height:var(--bar)}
 .logo{font-size:26px;line-height:28px;font-weight:600}
 .tag{padding-left:16px;border-left:1px solid color-mix(in srgb,currentColor 40%,transparent);font:700 11px/14px var(--text);letter-spacing:.16em;text-transform:uppercase}
@@ -1162,38 +971,27 @@ h1{margin-top:clamp(32px,14vh,140px);width:max-content;max-width:100%;font-size:
 h1 em{display:block;font-style:normal;color:var(--coral)}
 .sub{margin-top:12px;font-size:21px;line-height:30px;font-weight:600;animation:rise 1s .25s cubic-bezier(.16,1,.3,1) both}
 
-/* Отступы лесенкой: заголовок и подзаголовок вплотную, выгоды и кнопка отбиты одинаково (--step).
-   Три выгоды плотным блоком: коралловый линейный значок (общий набор в site/page.html), крупный заголовок, бледное пояснение.
-   Без <b>: в .cut его забирают полосы ворот (styles.css) */
 .hero{--step:clamp(28px,4.4vh,40px)}
 .perks{display:grid;grid-template-columns:repeat(3,max-content);gap:20px 56px;margin-top:var(--step);padding:0;list-style:none;animation:rise 1s .35s cubic-bezier(.16,1,.3,1) both}
-/* Значок слева от заголовка вместо коралловой черты, как у checklist (V 08.11), пояснение под заголовком.
-   Колонки по ширине содержимого, промежуток между ними одинаковый (V 09.11: равные колонки с длинной «Безопасностью» смотрелись криво) */
 .perks li{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;align-content:start}
 .perks strong{display:block;font:600 clamp(22px,1.8vw,26px)/1.15 var(--head);letter-spacing:-.01em}
 .perks span{grid-column:2;display:block;max-width:15.5em;margin-top:6px;font-size:14px;line-height:20px;font-weight:500;opacity:.78}
 
-/* Заявка под выгодами (V и Рома 09.11, как на Exit 168): необязательное «когда удобно», под ним три кнопки, все видны сразу.
-   Главная — объёмная коралловая «Написать в WhatsApp», рядом SMS и звонок контуром. Логика — site/code/lead.js */
 .lead{width:min(100%,860px);margin-top:var(--step);animation:rise 1s .45s cubic-bezier(.16,1,.3,1) both}
 .when{width:min(100%,420px);margin-bottom:22px}
 .ways{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
-/* Кнопка выпуклая, но спокойная: мягкий свет сверху, тень под ней, при наведении приподнимается, при нажатии вдавливается */
 .book{display:inline-flex;align-items:center;gap:20px;height:64px;padding:0 10px 0 30px;border-radius:999px;background:linear-gradient(180deg,#f58b72,var(--coral) 52%,#e2654b);color:var(--claret);font:700 15px/20px var(--text);letter-spacing:1.4px;text-transform:uppercase;text-shadow:none;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 0 rgba(110,30,20,.2),0 1px 2px rgba(20,8,11,.35),0 12px 28px -10px rgba(20,8,11,.8);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
 .book:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 0 rgba(110,30,20,.2),0 2px 4px rgba(20,8,11,.3),0 18px 36px -12px rgba(20,8,11,.85)}
 .book:active{transform:translateY(1px);box-shadow:inset 0 2px 6px rgba(110,30,20,.35),0 1px 2px rgba(20,8,11,.35)}
 .book i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--claret);color:var(--coral);box-shadow:inset 0 1px 3px rgba(0,0,0,.4);transition:transform .3s var(--ease)}
 .book:hover i{transform:rotate(-8deg) scale(1.06)}
-/* SMS и звонок: тот же размер шрифта, контур вместо заливки, значок коралловой линией (.ico в styles.css) */
 .way{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 22px 0 18px;border:1px solid rgba(255,255,255,.55);border-radius:999px;background:rgba(20,8,11,.18);color:#fff;font:700 14px/20px var(--text);letter-spacing:1.2px;text-transform:uppercase;white-space:nowrap;transition:background .25s,border-color .25s}
 .way:hover{background:rgba(20,8,11,.4);border-color:#fff}
 .way .ico{width:22px;height:22px}
 .num{letter-spacing:.04em;white-space:nowrap}
 .book:focus-visible,.way:focus-visible{outline:2px solid #fff;outline-offset:3px}
-/* Компьютер (мышь): с него не позвонить и не отправить SMS — эти кнопки прячем, звонок и так в шапке */
 @media (hover:hover) and (pointer:fine){.ways>.way{display:none}}
 .note{margin-top:14px;font-size:14px;line-height:20px;font-weight:500;opacity:.78}
-/* Компьютер: панель вместо перехода — QR-код на белом (иначе камера не прочтёт), рядом что с ним делать */
 .desk{display:flex;gap:28px;align-items:center;margin-top:24px;animation:rise .6s cubic-bezier(.16,1,.3,1) both}
 .desk[hidden]{display:none}
 .qr{flex:none;width:176px;padding:10px;border-radius:6px;background:#fff;box-shadow:0 12px 28px -12px rgba(20,8,11,.8)}
@@ -1213,7 +1011,7 @@ h1 em{display:block;font-style:normal;color:var(--coral)}
 
 
 @media (max-width:899px){
-  h1,.sub,.perks,.lead{animation:none}   /* на телефоне слова сразу на месте, без всплытия */
+  h1,.sub,.perks,.lead{animation:none}
   .logo{font-size:min(22px,5.6vw)}
   .tag{display:none}
   h1{margin-top:16px;font-size:min(40px,9vw)}
@@ -1222,21 +1020,17 @@ h1 em{display:block;font-style:normal;color:var(--coral)}
   .perks strong{font-size:22px;line-height:26px}
   .lead{margin-top:28px}
   .when{width:100%}
-  .when span{font-size:min(15px,4vw);white-space:nowrap}   /* подпись в одну строку, иначе наезжает на черту */
+  .when span{font-size:min(15px,4vw);white-space:nowrap}
   .ways{flex-direction:column;align-items:stretch;gap:10px}
   .book{justify-content:space-between;padding-left:24px;font-size:14px;letter-spacing:1px}
   .way{justify-content:center}
 }
-/* Узкий телефон: в углу звонок, WhatsApp, язык и меню, название меньше, чтобы не уйти под них */
 @media (max-width:419px){.logo{font-size:18px}}
-/* Трак-компании и диспетчеры (?hero=trucking): двор с воротами. Справа внизу на асфальте крупно «24/7» контуром — главное для диспетчерской,
-   слова слева. На телефоне знака нет: он лёг бы под заголовок */
 .hero{--focus:50% 42%}
 .clock{position:absolute;z-index:-1;right:var(--m);bottom:clamp(28px,5vh,48px);margin:0;font:700 clamp(120px,17vw,280px)/1 var(--head);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.9);text-shadow:none;animation:rise 1.2s .5s cubic-bezier(.16,1,.3,1) both}
 .hero::after{background:linear-gradient(100deg,rgba(20,8,11,.88) 0%,rgba(20,8,11,.66) 36%,rgba(20,8,11,.22) 60%,rgba(20,8,11,0) 76%)}
 @media (max-width:899px){.clock{display:none}}</style>
 <header class="hero" id="top" data-tone="claret">
-  <!-- Первый экран только по ссылке ?hero=trucking (реклама Google, V 14.11), устроен как church. Трак-компании и диспетчеры. Снимок — настоящий двор с воротами fb-11. Над деревьями крупно 24/7 контуром: главное для диспетчерской -->
   <div class="photo"><picture><source media="(min-width:900px)" srcset="img/trucking.webp"><img src="img/trucking-900.webp" width="1920" height="1440" fetchpriority="high" alt="Двор перед зданием: асфальт, ворота, забор и деревья" data-en-alt="The lot in front of the building: asphalt, gate, fence, and trees" data-es-alt="El terreno frente al edificio: asfalto, portón, cerca y árboles"></picture></div>
   <p class="clock" aria-hidden="true">24/7</p>
   <div class="bar"><a class="logo" href="#top">Madison</a><span class="tag" data-en="Dispatch office space<br>Sacramento, CA" data-es="Oficinas para despacho<br>Sacramento, CA">Офис для&nbsp;диспетчеров<br>Сакраменто</span><span class="tag">5345 Madison Ave</span></div>
@@ -1247,9 +1041,6 @@ h1 em{display:block;font-style:normal;color:var(--coral)}
     <li><svg class="ico" width="28" height="28" aria-hidden="true"><use href="#i-safe"/></svg><strong data-en="Security" data-es="Seguridad">Безопасность</strong><span data-en="Staff park inside the fenced, gated lot. Cameras on site" data-es="El personal se estaciona dentro del terreno cercado con portón. Hay cámaras">Машины сотрудников стоят за&nbsp;забором с&nbsp;воротами, есть камеры</span></li>
     <li><svg class="ico" width="28" height="28" aria-hidden="true"><use href="#i-quiet"/></svg><strong data-en="Quiet" data-es="Sin ruido">Тишина</strong><span data-en="Soundproofed rooms in a former radio station building" data-es="Oficinas aisladas del ruido: aquí había estaciones de radio">Шумоизоляция: здесь работали радиостанции</span></li>
   </ul>
-  <!-- Заявка (V и Рома 09.11, как на Exit 168): человек пишет или звонит сам, готовый текст на языке сайта. Логика — site/code/lead.js.
-       На компьютере SMS и звонка нет (V 09.11: с компьютера не позвонить), звонок и так в шапке;
-       WhatsApp там открывает панель #lead-desk: QR-код для телефона, скопировать, WhatsApp здесь, номер -->
   <form class="lead" id="lead" novalidate>
     <label class="fld when"><input name="when" maxlength="120" autocomplete="off" placeholder=" "><span data-en="Best time for a tour (optional)" data-es="¿Cuándo le gustaría venir? (opcional)">Когда удобно посмотреть (необязательно)</span></label>
     <div class="ways">
@@ -1271,10 +1062,9 @@ h1 em{display:block;font-style:normal;color:var(--coral)}
 </header></template>
 <script>
 var heroParts = document.getElementById('hero-' + hero).content;
-document.head.append(heroParts.querySelector('style'));   // вид варианта в <head>, как у остальной страницы
+document.head.append(heroParts.querySelector('style'));
 document.currentScript.replaceWith(heroParts);
 document.querySelectorAll('template[id^="hero-"]').forEach(function (t) { t.remove(); });
-// Слова первого экрана и угла сразу на языке посетителя, вместе с фото — не ждут site.js (на медленной связи было фото без слов или по-русски)
 document.documentElement.lang = startLang;
 document.getElementById('lang').textContent = startLang.toUpperCase();
 if (startLang !== 'ru') document.querySelectorAll('[data-en]').forEach(function (e) { e.dataset.ru = e.innerHTML; e.innerHTML = e.dataset[startLang]; });
@@ -1372,6 +1162,6 @@ if (startLang !== 'ru') document.querySelectorAll('[data-en]').forEach(function 
 </section>
 
 <script src="rooms.js?v=d2bbc0d0"></script>
-<script src="site.js?v=e85529d6"></script>
+<script src="site.js?v=32c37190"></script>
 </body>
 </html>

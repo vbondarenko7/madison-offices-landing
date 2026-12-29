@@ -1,6 +1,4 @@
 <!doctype html>
-<!-- Страница о данных: что собирает форма, где хранится почта (Brevo), какие счётчики стоят и как от них отказаться. Ссылки на неё внизу сайта и у формы.
-     Счётчики заданы в content/counters.toml: поменялся состав — поменять и этот текст. Текст не проверял юрист -->
 <html lang="ru">
 <head>
 <meta charset="utf-8">
@@ -8,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Конфиденциальность | Madison Business Center</title>
 <link rel="icon" href="favicon.png">
-<link rel="stylesheet" href="styles.css?v=46aa9b16">
+<link rel="stylesheet" href="styles.css?v=1bec6e70">
 <style>
 main{width:min(92vw,46rem);margin:auto;padding:64px 0 96px}
 h1{font-size:var(--h2);line-height:1.1}
@@ -134,7 +132,6 @@ a[href^="tel:"]{white-space:nowrap}
 </section>
 </main>
 <script>
-// Один язык на экране: из адреса (#en), иначе выбранный на сайте, иначе по браузеру — как в site/code/start.js
 function show() {
   let l = location.hash.slice(1);
   const has = (x) => document.querySelector(`[data-lang="${x}"]`);
