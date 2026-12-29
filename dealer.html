@@ -15,7 +15,7 @@
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/montserrat-alternates-latin-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=1bec6e70">
+<link rel="stylesheet" href="styles.css?v=a19a6f13">
 <style>
 .hero{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;min-height:100vh;min-height:100svh;padding:0 var(--m) clamp(28px,5vh,48px);color:#fff;text-shadow:0 1px 2px rgba(20,8,11,.35),0 2px 20px rgba(20,8,11,.4);overflow:hidden;overflow:clip}
 .hero .photo{position:absolute;z-index:-2;inset:0;animation:settle 2.4s cubic-bezier(.16,1,.3,1) both}
@@ -37,7 +37,6 @@ h1 em{display:block;font-style:normal;color:var(--coral)}
 .perks span{grid-column:2;display:block;max-width:15.5em;margin-top:6px;font-size:14px;line-height:20px;font-weight:500;opacity:.78}
 
 .lead{width:min(100%,860px);margin-top:var(--step);animation:rise 1s .45s cubic-bezier(.16,1,.3,1) both}
-.when{width:min(100%,420px);margin-bottom:22px}
 .ways{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
 .book{display:inline-flex;align-items:center;gap:20px;height:64px;padding:0 10px 0 30px;border-radius:999px;background:linear-gradient(180deg,#f58b72,var(--coral) 52%,#e2654b);color:var(--claret);font:700 15px/20px var(--text);letter-spacing:1.4px;text-transform:uppercase;text-shadow:none;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 0 rgba(110,30,20,.2),0 1px 2px rgba(20,8,11,.35),0 12px 28px -10px rgba(20,8,11,.8);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
 .book:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 0 rgba(110,30,20,.2),0 2px 4px rgba(20,8,11,.3),0 18px 36px -12px rgba(20,8,11,.85)}
@@ -78,8 +77,6 @@ h1 em{display:block;font-style:normal;color:var(--coral)}
   .perks{grid-template-columns:1fr;gap:16px}
   .perks strong{font-size:22px;line-height:26px}
   .lead{margin-top:28px}
-  .when{width:100%}
-  .when span{font-size:min(15px,4vw);white-space:nowrap}
   .ways{flex-direction:column;align-items:stretch;gap:10px}
   .book{justify-content:space-between;padding-left:24px;font-size:14px;letter-spacing:1px}
   .way{justify-content:center}
@@ -152,8 +149,22 @@ window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(argu
     <li><svg class="ico" width="28" height="28" aria-hidden="true"><use href="#i-shop"/></svg><strong data-en="Repair shop" data-es="Taller">Мастерская</strong><span data-en="2,500 sq ft in the same building" data-es="2,500 pies² en el mismo edificio">2,500 кв. футов в&nbsp;том же здании</span></li>
   </ul>
   <form class="lead" id="lead" novalidate>
-    <label class="fld when"><input name="when" maxlength="120" autocomplete="off" placeholder=" "><span data-en="Best time for a tour (optional)" data-es="¿Cuándo le gustaría venir? (opcional)">Когда удобно посмотреть (необязательно)</span></label>
+    <div class="call-me">
+      <p class="ask" data-en="Leave your number and we'll call you back" data-es="Deje su número y le llamamos">Оставьте номер, и мы перезвоним</p>
+      <div class="ask-row">
+        <label class="fld"><input name="name" maxlength="100" autocomplete="name" placeholder=" "><span data-en="Your name" data-es="Su nombre">Как вас зовут</span></label>
+        <label class="fld"><input name="phone" type="tel" inputmode="tel" maxlength="40" autocomplete="tel" placeholder=" " aria-describedby="lead-bad" required><span data-en="Phone number" data-es="Número de teléfono">Телефон</span></label>
+        <button class="book" type="submit"><span data-en="Call me back" data-es="Quiero que me llamen">Перезвоните мне</span><i aria-hidden="true"><svg class="ico" width="22" height="22"><use href="#i-call"/></svg></i></button>
+        <button class="way" type="submit"><svg class="ico" width="22" height="22" aria-hidden="true"><use href="#i-call"/></svg><span data-en="Call me back" data-es="Quiero que me llamen">Перезвоните мне</span></button>
+      </div>
+      <p class="say" id="lead-bad" role="alert" data-en="Please check your phone number. Example: <span class=num>916-914-4407</span>." data-es="Escriba un número de teléfono válido. Ejemplo: <span class=num>916-914-4407</span>." hidden>Проверьте номер телефона, например <span class=num>916-914-4407</span>.</p>
+      <p class="say" id="lead-off" role="alert" data-en="That didn't go through. Please call <a class=map href=tel:+19169144407>916-914-4407</a> or message us on <a class=map href=https://wa.me/19169144407>WhatsApp</a>." data-es="No se pudo enviar su solicitud. Por favor llame al <a class=map href=tel:+19169144407>916-914-4407</a> o escríbanos por <a class=map href=https://wa.me/19169144407>WhatsApp</a>." hidden>Заявка не отправилась. Позвоните, пожалуйста, <a class=map href=tel:+19169144407>916-914-4407</a> или напишите в <a class=map href=https://wa.me/19169144407>WhatsApp</a>.</p>
+      <p class="note" data-en="We'll only use your number to get back to you. <a href=privacy.html#en target=_blank>Privacy Policy</a>" data-es="Usaremos su número solo para responderle. <a href=privacy.html#es target=_blank>Privacidad</a>">Номер нужен только для ответа на вашу заявку. <a href=privacy.html target=_blank>О&nbsp;данных</a></p>
+    </div>
+    <p class="ask" id="lead-sent" tabindex="-1" data-en="Thank you! We have your number and will call you back." data-es="¡Gracias! Ya tenemos su número y le llamaremos." hidden>Спасибо! Мы получили ваш номер и перезвоним.</p>
     <div class="ways">
+      <p class="or" data-en="Prefer to text?" data-es="¿Prefiere escribirnos?">Или напишите нам сами</p>
+      <a class="way here" data-via="whatsapp" href="https://wa.me/19169144407" target="_blank" rel="noopener"><svg width="22" height="22" aria-hidden="true"><use href="#i-wa"/></svg><span data-en="Message us on WhatsApp" data-es="Escribir por WhatsApp">Написать в WhatsApp</span></a>
       <a class="book" data-via="whatsapp" href="https://wa.me/19169144407" target="_blank" rel="noopener"><span data-en="Message us on WhatsApp" data-es="Escribir por WhatsApp">Написать в WhatsApp</span><i aria-hidden="true"><svg width="22" height="22"><use href="#i-wa"/></svg></i></a>
       <a class="way" data-via="sms" href="sms:+19169144407"><svg class="ico" width="22" height="22" aria-hidden="true"><use href="#i-sms"/></svg><span data-en="Text us" data-es="Mandar un texto">Написать SMS</span></a>
       <a class="way" data-via="call" href="tel:+19169144407"><svg class="ico" width="22" height="22" aria-hidden="true"><use href="#i-call"/></svg><span><span data-en="Call" data-es="Llamar">Позвонить</span> <span class="num">916-914-4407</span></span></a>
@@ -206,6 +217,6 @@ window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(argu
   <p class="legal"><a class="map" href="privacy.html" data-en="Privacy Policy" data-es="Política de privacidad">Конфиденциальность: какие данные собирает сайт</a></p>
 </section>
 
-<script src="dealer.js?v=6daa7d69"></script>
+<script src="dealer.js?v=97da177d"></script>
 </body>
 </html>

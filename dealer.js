@@ -105,19 +105,16 @@ if (lead.dataset.send === 'brevo') {
   });
 } else {
   const SAY = {
-    ru: { hi: 'Здравствуйте! Интересует офис на 5345 Madison Ave, хочу посмотреть.', when: 'Удобно посмотреть: ', copied: 'Скопировано', failed: 'Не получилось скопировать', qr: 'QR-код: WhatsApp с вашим сообщением' },
-    en: { hi: "Hi! I'm interested in renting an office at 5345 Madison Ave and would like to schedule a tour.", when: 'Best time for me: ', copied: 'Copied', failed: "Couldn't copy", qr: 'QR code that opens WhatsApp with your message' },
-    es: { hi: 'Hola, me interesa rentar una oficina en 5345 Madison Ave y me gustaría ir a verla.', when: 'Me queda bien: ', copied: 'Copiado', failed: 'No se pudo copiar', qr: 'Código QR que abre WhatsApp con su mensaje' },
+    ru: { hi: 'Здравствуйте! Интересует офис на 5345 Madison Ave, хочу посмотреть.', copied: 'Скопировано', failed: 'Не получилось скопировать', qr: 'QR-код: WhatsApp с вашим сообщением' },
+    en: { hi: "Hi! I'm interested in renting an office at 5345 Madison Ave and would like to schedule a tour.", copied: 'Copied', failed: "Couldn't copy", qr: 'QR code that opens WhatsApp with your message' },
+    es: { hi: 'Hola, me interesa rentar una oficina en 5345 Madison Ave y me gustaría ir a verla.', copied: 'Copiado', failed: 'No se pudo copiar', qr: 'Código QR que abre WhatsApp con su mensaje' },
   };
   const OWN = {
     ru: { church: 'Здравствуйте! Интересует зал для церкви на 5345 Madison Ave, хочу посмотреть.', lawyer: 'Здравствуйте! Ищу офис для юридической практики на 5345 Madison Ave, хочу посмотреть.', realtor: 'Здравствуйте! Ищу офис для брокерской или страхового агентства на 5345 Madison Ave, хочу посмотреть.', salon: 'Здравствуйте! Ищу кабинет под салон красоты на 5345 Madison Ave, хочу посмотреть.', therapy: 'Здравствуйте! Ищу кабинет для приёма клиентов на 5345 Madison Ave, хочу посмотреть.', studio: 'Здравствуйте! Ищу комнату под студию на 5345 Madison Ave, хочу посмотреть.', trucking: 'Здравствуйте! Ищу офис под диспетчерскую на 5345 Madison Ave, хочу посмотреть.', dealer: 'Здравствуйте! Интересует офис под лицензию дилера на 8500 Fruitridge Rd, хочу посмотреть.' },
     en: { church: "Hi, I'm interested in the church space at 5345 Madison Ave. When could I come take a look?", lawyer: "Hi, I'm an attorney looking for office space at 5345 Madison Ave. When could I come see it?", realtor: "Hi, I'm looking for office space for my agency at 5345 Madison Ave. When could I come see it?", salon: "Hi, I'm looking for a beauty suite at 5345 Madison Ave. When could I come see it?", therapy: "Hi, I'm looking for an office for my practice at 5345 Madison Ave. When could I come see it?", studio: "Hi, I'm looking for studio space at 5345 Madison Ave. When could I come see it?", trucking: "Hi, I'm looking for a dispatch office at 5345 Madison Ave. When could I come see it?", dealer: "Hi, I'm interested in the dealer license office at 8500 Fruitridge Rd. When could I come take a look?" },
     es: { church: 'Hola, me interesa el local para iglesia en 5345 Madison Ave. ¿Cuándo podría ir a verlo?', lawyer: 'Hola, busco una oficina para mi práctica legal en 5345 Madison Ave. ¿Cuándo podría ir a verla?', realtor: 'Hola, busco una oficina para mi agencia en 5345 Madison Ave. ¿Cuándo podría ir a verla?', salon: 'Hola, busco una suite para mi negocio de belleza en 5345 Madison Ave. ¿Cuándo podría ir a verla?', therapy: 'Hola, busco un consultorio para mi práctica en 5345 Madison Ave. ¿Cuándo podría ir a verlo?', studio: 'Hola, busco un espacio para estudio en 5345 Madison Ave. ¿Cuándo podría ir a verlo?', trucking: 'Hola, busco una oficina de despacho en 5345 Madison Ave. ¿Cuándo podría ir a verla?', dealer: 'Hola, me interesa la oficina para licencia de concesionario en 8500 Fruitridge Rd. ¿Cuándo podría ir a verla?' },
   };
-  const message = () => {
-    const s = SAY[root.lang], when = lead.when.value.trim(), hi = OWN[root.lang][hero] || s.hi;
-    return when ? `${hi}\n${s.when}${when}` : hi;
-  };
+  const message = () => OWN[root.lang][hero] || SAY[root.lang].hi;
   const wa = () => waLink(message());
   const sms = () => `sms:+19169144407?&body=${encodeURIComponent(message())}`;
   const desktop = matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -131,16 +128,16 @@ if (lead.dataset.send === 'brevo') {
     try { sessionStorage.setItem('from', JSON.stringify(f)); } catch (e) {}
     return f;
   })();
-  const notify = (via) => location.protocol === 'https:' && fetch('https://exit168-booking.exit168.workers.dev/madison-lead', {
+  const send = (data) => location.protocol !== 'https:' ? Promise.resolve({ ok: true }) : fetch('https://exit168-booking.exit168.workers.dev/madison-lead', {
     method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain' },
-    body: JSON.stringify({ via, when: lead.when.value.trim(), website: lead.website.value, hero, lang: root.lang, from }),
-  }).catch(() => {});
+    body: JSON.stringify({ ...data, website: lead.website.value, hero, lang: root.lang, from }),
+  }).then((r) => r.json());
   $$('#lead [data-via]').forEach((a) => a.addEventListener('click', (e) => {
     const via = a.dataset.via;
     if (via === 'whatsapp') a.href = wa();
     if (via === 'sms') a.href = sms();
     goal('lead', via);
-    notify(via);
+    send({ via }).catch(() => {});
     if (desktop && via !== 'call') { e.preventDefault(); showDesk(); }
   }));
 
@@ -164,7 +161,6 @@ if (lead.dataset.send === 'brevo') {
       panel.scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' });
     });
   }
-  lead.when.addEventListener('input', () => { if (!panel.hidden) showDesk(); });
   const copy = $('#lead-copy'), [copyLabel, copied] = copy.children;
   copy.addEventListener('click', async () => {
     try {
@@ -176,5 +172,28 @@ if (lead.dataset.send === 'brevo') {
     copyLabel.hidden = true;
     setTimeout(() => { copyLabel.hidden = false; copied.textContent = ''; }, 2500);
   });
-  lead.addEventListener('submit', (e) => e.preventDefault());
+  const phone = lead.phone, bad = $('#lead-bad'), off = $('#lead-off'), sent = $('#lead-sent');
+  const phoneOk = () => { const n = phone.value.replace(/\D/g, '').length; return n >= 10 && n <= 15; };
+  const sayBad = (b) => {
+    bad.hidden = !b;
+    phone.parentElement.classList.toggle('bad', b);
+    if (b) phone.setAttribute('aria-invalid', 'true'); else phone.removeAttribute('aria-invalid');
+  };
+  phone.addEventListener('input', () => { if (phoneOk()) sayBad(false); });
+  lead.addEventListener('submit', (e) => {
+    e.preventDefault();
+    off.hidden = true;
+    sayBad(!phoneOk());
+    if (!phoneOk()) { phone.focus(); return; }
+    const buttons = $$('#lead [type=submit]'), busy = (b) => buttons.forEach((x) => { x.disabled = b; });
+    busy(true);
+    send({ via: 'callback', name: lead.elements.name.value.trim(), phone: phone.value.trim() }).then((r) => {
+      if (!r.ok) throw r;
+      goal('lead', 'callback');
+      $('#lead .call-me').hidden = true;
+      sent.hidden = false;
+      sent.focus({ preventScroll: true });
+      sent.scrollIntoView({ block: 'nearest' });
+    }).catch(() => { off.hidden = false; busy(false); });
+  });
 }

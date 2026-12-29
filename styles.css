@@ -189,3 +189,31 @@ figcaption{padding:16px var(--m);font-weight:600}
   .gt{display:none}
   *,*::before,*::after{transition-duration:.01s!important;transition-delay:0s!important;animation-duration:.01s!important}
 }
+
+#lead .ask{font:600 clamp(20px,1.6vw,24px)/1.25 var(--head);letter-spacing:-.01em;text-wrap:balance}
+#lead .ask-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:28px;align-items:end;margin-top:2px}
+#lead .ask-row .book .ico{width:22px;height:22px;stroke:currentColor;filter:none}
+#lead button{border-style:solid;cursor:pointer}
+#lead .book{border:0}
+#lead button:disabled{opacity:.6;cursor:default}
+#lead .fld input:-webkit-autofill{-webkit-text-fill-color:currentColor;transition:background-color 99999s}
+#lead .fld.bad{box-shadow:inset 0 -2px currentColor}
+#lead .say{margin-top:12px;font-size:15px;line-height:22px;font-weight:700}
+#lead .say a,#lead .note a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+#lead-sent{outline:0}
+#lead .here svg{fill:currentColor}
+#lead .or{font-size:15px;line-height:22px;font-weight:600}
+@media (hover:hover) and (pointer:fine){
+  #lead .ask-row .way,#lead .ways>.book,#lead .ways+.note{display:none}
+  #lead .ways{margin-top:22px;gap:16px}
+  #lead .ways>.here{display:inline-flex;height:48px}
+}
+@media not all and (hover:hover) and (pointer:fine){
+  .hero #lead{display:flex;flex-direction:column;align-items:stretch}
+  #lead .ask-row .book,#lead .here,#lead .or{display:none}
+  #lead .call-me,#lead-sent{order:1;margin-top:32px}
+}
+@media (max-width:899px){
+  #lead .ask-row{grid-template-columns:minmax(0,1fr);gap:10px}
+  #lead .ask-row button{margin-top:12px}
+}
